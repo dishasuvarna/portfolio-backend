@@ -117,3 +117,22 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+
+# # 1. Go into the project folders
+# cd dishaportfolio\portfolio-backend
+
+# # 2. Now try to activate
+# .\venv_portfolio\Scripts\activate
+
+# cd portfolio-frontend
+# npm start
+
+# # 1. Go into the backend folder
+# cd portfolio-backend
+
+# # 2. Now run the server
+# python manage.py runserver
+
+# cd portfolio-frontend
+# npm start
