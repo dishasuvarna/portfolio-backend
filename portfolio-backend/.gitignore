@@ -3,11 +3,28 @@ __pycache__/
 *.py[cod]
 *$py.class
 venv_portfolio/
+venv/
+*.pyc
 .env
 
 # Databases
+*.sqlite3
 db.sqlite3
 
 # IDEs
 .vscode/
+
+
+# Dependencies
+node_modules/
+
+# Production Builds
+build/
+
+# Local Environment / Logs
+.env.local
+.env.development.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
