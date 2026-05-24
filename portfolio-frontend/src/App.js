@@ -3,11 +3,10 @@ import axios from 'axios';
 import './App.css';
 
 function App() {
-  // This is where we store the projects we get from Django
   const [projects, setProjects] = useState([]);
 
   useEffect(() => {
-    // We call your Django API here
+    // Calling your Django REST API
     axios.get('http://127.0.0.1:8000/api/projects/')
       .then(response => {
         setProjects(response.data);
@@ -33,11 +32,16 @@ function App() {
               borderRadius: '8px',
               padding: '15px',
               margin: '10px 0',
-              textAlign: 'left'
+              textAlign: 'left',
+              position: 'relative' // Needed for the highlight spot
             }}>
+              {/* This is your non-intrusive "Red Spot" highlight logic */}
+              {project.is_emergency && <span className="status-highlight"></span>}
+              
               <h2>{project.title}</h2>
               <p>{project.description}</p>
               <p><strong>Technologies:</strong> {project.tech_stack}</p>
+              
               {project.github_link && (
                 <a href={project.github_link} target="_blank" rel="noreferrer">
                   View Source Code

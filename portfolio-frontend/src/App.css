@@ -36,3 +36,18 @@
     transform: rotate(360deg);
   }
 }
+
+.status-highlight {
+  height: 10px;
+  width: 10px;
+  background-color: #ff4d4d; /* Subtle red */
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+  box-shadow: 0 0 5px rgba(255, 77, 77, 0.8);
+}
+
+.project-card:hover {
+  border-left: 4px solid #ff4d4d; /* Non-intrusive visual feedback */
+  transition: 0.3s ease;
+}
