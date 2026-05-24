@@ -2,6 +2,6 @@ from rest_framework import serializers
 from .models import Project
 
 class ProjectSerializer(serializers.ModelSerializer):
-    class Meta:
+    class __class__:
         model = Project
-        fields = '__all__' # This sends id, title, description, etc., to React
+        fields = '__all__'
