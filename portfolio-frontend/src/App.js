@@ -58,38 +58,70 @@ function App() {
       </section>
 
       {/* New Contact Section */}
+      {/* New Contact Section */}
       <section id="contact" style={{ padding: '80px 20px', maxWidth: '900px', margin: 'auto' }}>
-  <h2 style={{ textAlign: 'center', marginBottom: '50px' }}>Contact Me!</h2>
-  
-  <div className="contact-grid">
-    <form className="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-      <div className="form-group">
-        <label>Name:</label>
-        <input type="text" name="name" placeholder="Your name" className="form-input" required />
-      </div>
-      <div className="form-group">
-        <label>Email:</label>
-        <input type="email" name="email" placeholder="yourname@domain.com" className="form-input" required />
-      </div>
-      <div className="form-group">
-        <label>Message:</label>
-        <textarea name="message" placeholder="Your message" className="form-input" rows="1" required></textarea>
-      </div>
-      <button type="submit" className="form-submit-btn">Submit</button>
-    </form>
+        
+        <div style={{ textAlign: 'center', marginBottom: '50px' }}>
+          <h2>Contact Me!</h2>
+          <p style={{ fontWeight: '500', marginTop: '10px' }}>Made With 💙 by Disha G</p>
+        </div>
+        
+        <div className="contact-grid">
+          
+          {/* Left Side: Form */}
+          <form className="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            
+            {/* Put Name and Email side-by-side */}
+            <div style={{ display: 'flex', gap: '20px', width: '100%' }}>
+              <div className="form-group" style={{ flex: 1 }}>
+                <label>Name:</label>
+                <input type="text" name="name" placeholder="Your name" className="form-input" required />
+              </div>
+              <div className="form-group" style={{ flex: 1 }}>
+                <label>Email:</label>
+                <input type="email" name="email" placeholder="yourname@domain.com" className="form-input" required />
+              </div>
+            </div>
 
-    <div>
-      <h3>Social Media</h3>
-      <div className="social-links-row">
-        {['twitter', 'github', 'linkedin', 'email'].map((icon) => (
-          <a key={icon} href="#" className="social-btn">
-            <img src={`/${icon}.png`} alt={icon} style={{ width: '24px', height: '24px' }} />
-          </a>
-        ))}
-      </div>
-    </div>
-  </div>
-</section>
+            <div className="form-group">
+              <label>Message:</label>
+              <textarea name="message" placeholder="Your message" className="form-input" rows="1" required></textarea>
+            </div>
+            
+            <button type="submit" className="form-submit-btn">Submit</button>
+          </form>
+
+          {/* Right Side: Social Media */}
+          <div>
+            <div className="social-container" style={{ alignItems: 'center' }}>
+              <h3 style={{ textAlign: 'center', marginBottom: '15px' }}>Social Media!</h3>
+              
+              <div className="social-links-row">
+                <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noreferrer" className="social-btn linkedin">
+                  <img src="/linkedin.png" alt="LinkedIn" className="social-icon" />
+                </a>
+                
+                <a href="https://twitter.com/yourprofile" target="_blank" rel="noreferrer" className="social-btn twitter">
+                  <img src="/twitter.png" alt="Twitter" className="social-icon" />
+                </a>
+                
+                <a href="https://github.com/yourprofile" target="_blank" rel="noreferrer" className="social-btn github">
+                  <img src="/github.png" alt="GitHub" className="social-icon" />
+                </a>
+                
+                <a href="https://codolio.com/profile/yourprofile" target="_blank" rel="noreferrer" className="social-btn codolio">
+                  <img src="/codolio.png" alt="Codolio" className="social-icon" />
+                </a>
+
+                <a href="mailto:yourname@domain.com" className="social-btn msg">
+                  <img src="/msg.png" alt="Message" className="social-icon" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
     </div>
   );
 }

@@ -17,8 +17,8 @@
 body {
   background-color: var(--bg);
   color: var(--text);
-  /* Fallback to system fonts for better performance/readability */
-  font-family: Georgia, 'Times New Roman', serif;
+  /* Changed to a clean, modern sans-serif font like your image */
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   transition: var(--transition);
   margin: 0;
   line-height: 1.6;
@@ -57,16 +57,16 @@ body {
 
 /* Shortened line-style inputs */
 .form-input {
-  width: 60%; 
+  width: 100%; /* Changed from 60% back to 100% */
   padding: 10px 0;
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--text);
   color: var(--text);
-  font-family: inherit;
+  font-family: inherit; /* This ensures inputs use the new modern font too */
   outline: none;
   display: block;
-  resize: none; /* This completely removes the draggable arrow/box */
+  resize: none; 
 }
 
 /* Small, compact submit button */
@@ -88,30 +88,77 @@ body {
   color: var(--bg);
 }
 
+/* --- Social Layout & Alignment --- */
+/* Container to align text properly with the boxes */
+.social-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.social-container h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
 /* Social Media Row Styles */
 .social-links-row {
   display: flex;
   flex-direction: row; /* Forces the icons to sit side-by-side */
-  gap: 15px;
-  margin-top: 10px;
+  gap: 12px; /* Slightly tighter spacing to match screenshot */
 }
 
+/* Base box styles - smaller and tighter */
 .social-btn {
   border: 1px solid var(--text);
-  padding: 12px;
+  padding: 8px; /* Reduced from 12px to make the box compact */
   border-radius: 4px;
   display: flex;
   justify-content: center;
   align-items: center;
   transition: var(--transition);
+  background: transparent;
 }
 
-.social-btn:hover {
-  background: var(--text);
-  color: var(--bg);
+/* Smaller icons to match your image */
+.social-icon { 
+  width: 18px; 
+  height: 18px; 
+  filter: invert(0); 
 }
 
-.social-icon { width: 24px; height: 24px; filter: invert(0); }
+/* Make the image turn white when the box is hovered */
+.social-btn:hover .social-icon {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* --- Brand Specific Hover Colors --- */
+.social-btn.linkedin:hover {
+  background: #0077B5; /* LinkedIn Blue */
+  border-color: #0077B5;
+}
+
+.social-btn.twitter:hover {
+  background: #000000; /* Twitter Black */
+  border-color: #000000;
+}
+
+.social-btn.github:hover {
+  background: #6e5494; /* GitHub Purple */
+  border-color: #6e5494;
+}
+
+.social-btn.codolio:hover {
+  background: #2EA043; /* Codolio Green */
+  border-color: #2EA043;
+}
+
+.social-btn.msg:hover {
+  background: #F97316; /* Message Orange */
+  border-color: #F97316;
+}
 
 /* Automatic Dark Mode Icon Inversion */
 [data-theme='dark'] .social-icon { filter: invert(1); }
