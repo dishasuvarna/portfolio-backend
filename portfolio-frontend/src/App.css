@@ -17,61 +17,93 @@
 body {
   background-color: var(--bg);
   color: var(--text);
-  /* Changed to a clean, modern sans-serif font like your image */
   font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   transition: var(--transition);
   margin: 0;
   line-height: 1.6;
 }
 
-.fade-in { animation: fadeIn 1s ease-in; }
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.btn {
-  padding: 12px 30px;
-  border: 1px solid var(--text);
-  background: transparent;
-  color: var(--text);
-  cursor: pointer;
-  transition: var(--transition);
-  border-radius: 50px;
-  font-weight: 600;
-}
-
-.btn:hover { background: var(--text); color: var(--bg); }
-
-/* Contact Section Grid */
+/* ---------------- CONTACT SECTION ---------------- */
 .contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 80px;
-  margin-top: 40px;
-  align-items: start;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 140px; /* exact middle gap */
+  margin-top: 50px;
 }
 
-.contact-form { display: flex; flex-direction: column; gap: 20px; }
+/* CONTACT TITLE EXACT CENTER */
 
-/* Shortened line-style inputs */
+.contact-heading {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-heading h2 {
+  margin: 0;
+}
+
+.contact-heading p {
+  margin-top: 12px;
+}
+
+/* LEFT SIDE */
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAME + EMAIL ROW */
+
+.name-email-row {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 26px;
+}
+
+/* FORM GROUP */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* SHORTER NAME + EMAIL LINES */
+
+.small-input {
+  width: 190px; /* reduced */
+}
+
+/* MESSAGE LINE */
+
+.message-input {
+  width: 412px; /* aligned ending */
+}
+
+/* COMMON INPUT */
+
 .form-input {
-  width: 100%; /* Changed from 60% back to 100% */
-  padding: 10px 0;
+  padding: 8px 0;
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--text);
   color: var(--text);
-  font-family: inherit; /* This ensures inputs use the new modern font too */
+  font-family: inherit;
   outline: none;
   display: block;
-  resize: none; 
+  resize: none;
 }
 
-/* Small, compact submit button */
+/* SUBMIT BUTTON */
+
 .form-submit-btn {
-  padding: 8px 20px;
+  padding: 8px 28px;
   width: fit-content;
   background: transparent;
   border: 1px solid var(--text);
@@ -80,7 +112,7 @@ body {
   border-radius: 4px;
   font-weight: 500;
   transition: var(--transition);
-  margin-top: 10px;
+  margin-top: 18px;
 }
 
 .form-submit-btn:hover {
@@ -88,33 +120,31 @@ body {
   color: var(--bg);
 }
 
-/* --- Social Layout & Alignment --- */
-/* Container to align text properly with the boxes */
+/* ---------------- SOCIAL SIDE ---------------- */
+
 .social-container {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 15px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
 }
 
-.social-container h3 {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 500;
-}
+/* ICON ROW */
 
-/* Social Media Row Styles */
 .social-links-row {
   display: flex;
-  flex-direction: row; /* Forces the icons to sit side-by-side */
-  gap: 12px; /* Slightly tighter spacing to match screenshot */
+  gap: 14px;
+  margin-top: 18px;
 }
 
-/* Base box styles - smaller and tighter */
+/* ICON BOX */
+
 .social-btn {
   border: 1px solid var(--text);
-  padding: 8px; /* Reduced from 12px to make the box compact */
   border-radius: 4px;
+  width: 42px;
+  height: 42px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -122,48 +152,86 @@ body {
   background: transparent;
 }
 
-/* Smaller icons to match your image */
-.social-icon { 
-  width: 18px; 
-  height: 18px; 
-  filter: invert(0); 
+/* SMALL ICONS */
+
+.social-icon {
+  width: 18px;
+  height: 18px;
+  transition: filter 0.3s ease;
 }
 
-/* Make the image turn white when the box is hovered */
+/* HOVER */
+
+.social-btn:hover {
+  transform: translateY(-2px);
+}
+
 .social-btn:hover .social-icon {
-  filter: brightness(0) invert(1) !important;
+  filter: brightness(0) invert(1);
 }
 
-/* --- Brand Specific Hover Colors --- */
+/* LINKEDIN */
+
 .social-btn.linkedin:hover {
-  background: #0077B5; /* LinkedIn Blue */
+  background: #0077B5;
   border-color: #0077B5;
 }
 
+/* TWITTER */
+
 .social-btn.twitter:hover {
-  background: #000000; /* Twitter Black */
+  background: #000000;
   border-color: #000000;
 }
 
+/* GITHUB */
+
 .social-btn.github:hover {
-  background: #6e5494; /* GitHub Purple */
+  background: #6e5494;
   border-color: #6e5494;
 }
 
+/* CODOLIO */
+
 .social-btn.codolio:hover {
-  background: #2EA043; /* Codolio Green */
-  border-color: #2EA043;
+  background: #22c55e;
+  border-color: #22c55e;
 }
 
+/* MESSAGE */
+
 .social-btn.msg:hover {
-  background: #F97316; /* Message Orange */
+  background: #F97316;
   border-color: #F97316;
 }
 
-/* Automatic Dark Mode Icon Inversion */
-[data-theme='dark'] .social-icon { filter: invert(1); }
+/* DARK MODE */
 
-@media (max-width: 768px) {
-  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-  .form-input { width: 100%; } /* Makes lines full width on mobile so they don't get too squished */
+[data-theme='dark'] .social-icon {
+  filter: invert(1);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .contact-grid {
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+  }
+
+  .name-email-row {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .small-input,
+  .message-input {
+    width: 100%;
+  }
+
+  .social-container {
+    align-items: center;
+  }
 }
