@@ -54,22 +54,131 @@ function App() {
   </p>
 </section>
 
-      <section style={{ padding: '80px 20px', maxWidth: '1000px', margin: 'auto' }}>
-        <h2>My Skills!</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px' }}>
-          <div className="card"><h3>Web Development</h3>
-            {['HTML', 'CSS', 'React.js', 'Django REST'].map(s => <span className="pill" style={{margin:'5px', display:'inline-block'}}>{s}</span>)}
-          </div>
-          <div className="card"><h3>Languages</h3>
-            {['C++', 'Python', 'JavaScript'].map(s => <span className="pill" style={{margin:'5px', display:'inline-block'}}>{s}</span>)}
-          </div>
-        </div>
-      </section>
+      <section
+  style={{
+    padding: '80px 20px',
+    maxWidth: '1100px',
+    margin: 'auto'
+  }}
+>
 
-      <section style={{ padding: '80px 20px', maxWidth: '1000px', margin: 'auto' }}>
-        <h2>My Projects!</h2>
-        <Project title="AI Resume Analyzer" problem="Manual screening efficiency." tech="Django, React, OpenAI API" />
-      </section>
+  {/* TITLE */}
+  <h2
+    style={{
+      textAlign: 'center',
+      marginBottom: '70px'
+    }}
+  >
+    My Skills!
+  </h2>
+
+  {/* CONTENT */}
+  <div className="skills-container">
+
+    {/* LEFT */}
+    <div className="skills-left">
+
+      <h3>Web Development</h3>
+
+      <p>Django REST Framework</p>
+      <p>HTML</p>
+      <p>CSS</p>
+      <p>JavaScript</p>
+
+    </div>
+
+    {/* RIGHT */}
+    <div className="skills-right">
+
+      <h3>Languages</h3>
+
+      <p>C++</p>
+      <p>Python</p>
+
+    </div>
+
+  </div>
+</section>
+
+     {/* ---------------- PROJECTS ---------------- */}
+
+<section
+  style={{
+    padding: '80px 20px',
+    maxWidth: '1100px',
+    margin: 'auto'
+  }}
+>
+
+  {/* TITLE */}
+  <h2
+    style={{
+      textAlign: 'center',
+      marginBottom: '70px'
+    }}
+  >
+    My Projects!
+  </h2>
+
+  {/* CARD */}
+  <div
+    className="project-card-custom"
+    style={{
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      gap: '50px'
+    }}
+  >
+
+    {/* LEFT IMAGE */}
+    <div
+      style={{
+        flex: 1,
+        height: '260px',
+        background: '#e2e8f0',
+        borderRadius: '18px'
+      }}
+    ></div>
+
+    {/* RIGHT CONTENT */}
+    <div style={{ flex: 1 }}>
+
+      <h3 style={{ marginBottom: '18px' }}>
+        Smart Emergency QR System
+      </h3>
+
+      <p style={{ marginBottom: '16px' }}>
+  <strong>Problem: </strong> 
+  Emergency responders often cannot access a patient's vital medical history when they are unconscious. This system bridges that gap by using a QR scan to provide instant, secure access to essential health information during critical situations.
+</p>
+
+<p style={{ marginBottom: '14px' }}>
+  <strong>Tech:</strong> Django, Django REST Framework,
+  HTML, CSS, JavaScript
+</p>
+
+      <div
+        style={{
+          display: 'flex',
+          gap: '12px',
+          marginTop: '22px'
+        }}
+      >
+        <button className="btn">
+          GitHub
+        </button>
+
+        <button className="btn">
+          Live Demo
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 
       {/* New Contact Section */}
       <section id="contact" style={{ padding: '80px 20px', maxWidth: '1000px', margin: 'auto' }}>
