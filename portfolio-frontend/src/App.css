@@ -17,14 +17,14 @@
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: 'Georgia', serif; /* Elegant calligraphy-inspired look */
+  /* Fallback to system fonts for better performance/readability */
+  font-family: Georgia, 'Times New Roman', serif;
   transition: var(--transition);
   margin: 0;
+  line-height: 1.6;
 }
 
-.fade-in {
-  animation: fadeIn 1s ease-in;
-}
+.fade-in { animation: fadeIn 1s ease-in; }
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
@@ -35,51 +35,88 @@ body {
   padding: 12px 30px;
   border: 1px solid var(--text);
   background: transparent;
+  color: var(--text);
   cursor: pointer;
   transition: var(--transition);
   border-radius: 50px;
+  font-weight: 600;
 }
 
 .btn:hover { background: var(--text); color: var(--bg); }
 
-
-/* Add to your existing App.css */
+/* Contact Section Grid */
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 300px;
-  gap: 60px;
+  gap: 80px;
   margin-top: 40px;
+  align-items: start;
 }
 
-.contact-form { display: flex; flex-direction: column; gap: 15px; }
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
 
+/* Shortened line-style inputs */
 .form-input {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid var(--text);
-  border-radius: 8px;
-  background: var(--card);
+  width: 60%; 
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--text);
   color: var(--text);
   font-family: inherit;
+  outline: none;
+  display: block;
+  resize: none; /* This completely removes the draggable arrow/box */
 }
 
-.social-registry { display: flex; flex-direction: column; gap: 20px; }
-
-.social-link {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  text-decoration: none;
+/* Small, compact submit button */
+.form-submit-btn {
+  padding: 8px 20px;
+  width: fit-content;
+  background: transparent;
+  border: 1px solid var(--text);
   color: var(--text);
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: var(--transition);
+  margin-top: 10px;
+}
+
+.form-submit-btn:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* Social Media Row Styles */
+.social-links-row {
+  display: flex;
+  flex-direction: row; /* Forces the icons to sit side-by-side */
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.social-btn {
+  border: 1px solid var(--text);
   padding: 12px;
-  border-radius: 8px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   transition: var(--transition);
 }
 
-.social-link:hover { background: var(--card); transform: translateX(10px); }
+.social-btn:hover {
+  background: var(--text);
+  color: var(--bg);
+}
 
-.social-icon { width: 24px; height: 24px; }
+.social-icon { width: 24px; height: 24px; filter: invert(0); }
+
+/* Automatic Dark Mode Icon Inversion */
+[data-theme='dark'] .social-icon { filter: invert(1); }
 
 @media (max-width: 768px) {
-  .contact-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .form-input { width: 100%; } /* Makes lines full width on mobile so they don't get too squished */
 }
