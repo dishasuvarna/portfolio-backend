@@ -27,12 +27,48 @@ function App() {
 
   return (
     <div className="container">
-      <nav style={{ position: 'sticky', top: 0, padding: '20px 50px', display: 'flex', justifyContent: 'space-between', zIndex: 1000, background: 'var(--bg)' }}>
-        <span>DISHA G</span>
-        <button onClick={toggleTheme} className="btn">Toggle Mode</button>
-      </nav>
+      <nav
+  style={{
+    position: 'sticky',
+    top: 0,
+    padding: '20px 50px',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    zIndex: 1000,
+    background: 'var(--bg)'
+  }}
+>
+
+  {/* LEFT */}
+  <span
+    style={{
+      fontSize: '1.2rem',
+      fontWeight: '700'
+    }}
+  >
+    DISHA G
+  </span>
+
+  {/* CENTER */}
+  <div className="nav-links">
+
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+
+  </div>
+
+  {/* RIGHT */}
+  <button onClick={toggleTheme} className="btn">
+    Toggle Mode
+  </button>
+
+</nav>
 
       <section
+  id="about"
   className="fade-in about-section"
 >
   <h2 className="about-title">About Me!</h2>
@@ -55,6 +91,7 @@ function App() {
 </section>
 
       <section
+  id="skills"
   style={{
     padding: '80px 20px',
     maxWidth: '1100px',
@@ -103,6 +140,7 @@ function App() {
      {/* ---------------- PROJECTS ---------------- */}
 
 <section
+  id="projects"
   style={{
     padding: '80px 20px',
     maxWidth: '1100px',

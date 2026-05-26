@@ -23,6 +23,47 @@ body {
   line-height: 1.6;
 }
 
+/* ---------------- NAVIGATION ---------------- */
+
+.nav-links {
+  display: flex;
+  gap: 34px;
+}
+
+/* LINKS */
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* HOVER */
+
+.nav-links a:hover {
+  color: #2563eb; 
+}
+
+/* UNDERLINE EFFECT */
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #2563eb;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
 /* ---------------- ABOUT SECTION ---------------- */
 
 .about-section {
@@ -121,11 +162,14 @@ body {
   background: #000000;
   color: white;
   border: 1px solid #000000;
-  border-radius: 6px;
-  padding: 10px 20px;
+  border-radius: 999px; /* pill shape */
+
+  padding: 8px 18px; /* smaller */
+
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 500;
+
   transition: all 0.3s ease;
 }
 
