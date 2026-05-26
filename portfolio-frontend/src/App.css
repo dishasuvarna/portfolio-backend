@@ -27,7 +27,7 @@ body {
 
 .about-section {
   text-align: center;
-  padding: 90px 20px;
+  padding: 90px 20px 130px;
 }
 
 /* TITLE */
@@ -40,7 +40,7 @@ body {
   color: var(--text);
 }
 
-/* BIGGER CIRCLE */
+/* PROFILE CIRCLE */
 
 .profile-circle {
   width: 230px;
@@ -49,10 +49,19 @@ body {
   margin: 0 auto;
   border: 5px solid #d1d5db;
   overflow: hidden;
-  box-shadow: 0 10px 35px rgba(0,0,0,0.15);
   background: #f3f4f6;
+
+  /* soft visible shadow */
+  box-shadow:
+    0 0 25px rgba(180, 180, 180, 0.45),
+    0 8px 25px rgba(0,0,0,0.12);
 }
 
+/* DARK MODE SHADOW */
+
+[data-theme='dark'] .resume-btn {
+  border: 1px solid rgba(255,255,255,0.28);
+}
 /* IMAGE */
 
 .profile-img {
@@ -78,7 +87,7 @@ body {
   padding: 14px 38px;
   background: #000000;
   color: white;
-  border: none;
+  border: 1px solid rgba(255,255,255,0.15); /* visible in dark mode */
   border-radius: 6px;
   font-size: 1rem;
   font-weight: 600;
@@ -90,8 +99,36 @@ body {
 
 .resume-btn:hover {
   transform: translateY(-2px);
-  opacity: 0.9;
+  opacity: 0.95;
   box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+/* TOGGLE BUTTON */
+
+.btn {
+  background: #000000;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* TOGGLE HOVER */
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+/* DARK MODE BUTTON */
+
+[data-theme='dark'] .btn {
+  border: 1px solid rgba(255,255,255,0.25);
 }
 
 /* DESCRIPTION */

@@ -50,8 +50,7 @@ function App() {
   </button>
 
   <p className="about-text">
-    Passionate Computer Science Engineering student focused on building scalable
-    backend systems and efficient code.
+    Hello, I am Disha G, a Computer Science Engineering student passionate about technology and problem solving. I aspire to build a strong career in backend development and software engineering. I am interested in exploring new technologies, improving my coding skills, and staying updated with the latest industry trends. 
   </p>
 </section>
 
