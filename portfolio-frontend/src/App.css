@@ -23,6 +23,87 @@ body {
   line-height: 1.6;
 }
 
+/* ---------------- ABOUT SECTION ---------------- */
+
+.about-section {
+  text-align: center;
+  padding: 90px 20px;
+}
+
+/* TITLE */
+/* Same style as My Skills, My Projects, Contact Me */
+
+.about-title {
+  font-size: 1.8rem; /* reduced */
+  font-weight: 700;
+  margin-bottom: 32px;
+  color: var(--text);
+}
+
+/* BIGGER CIRCLE */
+
+.profile-circle {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  margin: 0 auto;
+  border: 5px solid #d1d5db;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+  background: #f3f4f6;
+}
+
+/* IMAGE */
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* NAME */
+/* Slightly thinner */
+
+.about-name {
+  margin-top: 28px;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* RESUME BUTTON */
+
+.resume-btn {
+  margin-top: 18px;
+  padding: 14px 38px;
+  background: #000000;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* PROFESSIONAL HOVER */
+
+.resume-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+/* DESCRIPTION */
+
+.about-text {
+  max-width: 950px;
+  margin: 38px auto 0;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text);
+  font-weight: 400;
+}
 /* ---------------- CONTACT SECTION ---------------- */
 .contact-grid {
   display: flex;

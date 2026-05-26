@@ -32,13 +32,28 @@ function App() {
         <button onClick={toggleTheme} className="btn">Toggle Mode</button>
       </nav>
 
-      <section className="fade-in" style={{ textAlign: 'center', padding: '100px 20px' }}>
-        <h2>About Me!</h2>
-        <div style={{ width: '150px', height: '150px', borderRadius: '50%', margin: '20px auto', border: '2px solid var(--text)' }}></div>
-        <h1>Disha G</h1>
-        <button className="btn" style={{ margin: '20px' }}>Download Resume</button>
-        <p style={{ maxWidth: '600px', margin: 'auto' }}>Passionate Computer Science Engineering student focused on building scalable backend systems and efficient code.</p>
-      </section>
+      <section
+  className="fade-in about-section"
+>
+  <h2 className="about-title">About Me!</h2>
+
+  {/* Bigger Circle Image */}
+  <div className="profile-circle">
+    {/* Put your image here */}
+    {/* <img src="/profile.jpg" alt="profile" className="profile-img" /> */}
+  </div>
+
+  <h1 className="about-name">Disha G</h1>
+
+  <button className="resume-btn">
+    Resume
+  </button>
+
+  <p className="about-text">
+    Passionate Computer Science Engineering student focused on building scalable
+    backend systems and efficient code.
+  </p>
+</section>
 
       <section style={{ padding: '80px 20px', maxWidth: '1000px', margin: 'auto' }}>
         <h2>My Skills!</h2>
