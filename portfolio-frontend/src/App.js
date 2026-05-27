@@ -28,293 +28,130 @@ function App() {
   return (
     <div className="container">
       <nav
-  style={{
-    position: 'sticky',
-    top: 0,
-    padding: '20px 50px',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    zIndex: 1000,
-    background: 'var(--bg)'
-  }}
->
-
-  {/* LEFT */}
-  <span
-    style={{
-      fontSize: '1.2rem',
-      fontWeight: '700'
-    }}
-  >
-    DISHA G
-  </span>
-
-  {/* CENTER */}
-  <div className="nav-links">
-
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-
-  </div>
-
-  {/* RIGHT */}
-  <button onClick={toggleTheme} className="btn">
-    Toggle Mode
-  </button>
-
-</nav>
-
-      <section
-  id="about"
-  className="fade-in about-section"
->
-  <h2 className="about-title">About Me!</h2>
-
-  {/* Bigger Circle Image */}
-  <div className="profile-circle">
-    {/* Put your image here */}
-    {/* <img src="/profile.jpg" alt="profile" className="profile-img" /> */}
-  </div>
-
-  <h1 className="about-name">Disha G</h1>
-
-  <button className="resume-btn">
-    Resume
-  </button>
-
-  <p className="about-text">
-    Hello, I am Disha G, a Computer Science Engineering student passionate about technology and problem solving. I aspire to build a strong career in backend development and software engineering. I am interested in exploring new technologies, improving my coding skills, and staying updated with the latest industry trends. 
-  </p>
-</section>
-
-      <section
-  id="skills"
-  style={{
-    padding: '80px 20px',
-    maxWidth: '1100px',
-    margin: 'auto'
-  }}
->
-
-  {/* TITLE */}
-  <h2
-    style={{
-      textAlign: 'center',
-      marginBottom: '70px'
-    }}
-  >
-    My Skills!
-  </h2>
-
-  {/* CONTENT */}
-  <div className="skills-container">
-
-    {/* LEFT */}
-    <div className="skills-left">
-
-      <h3>Web Development</h3>
-
-      <p>Django REST Framework</p>
-      <p>HTML</p>
-      <p>CSS</p>
-      <p>JavaScript</p>
-
-    </div>
-
-    {/* RIGHT */}
-    <div className="skills-right">
-
-      <h3>Languages</h3>
-
-      <p>C++</p>
-      <p>Python</p>
-
-    </div>
-
-  </div>
-</section>
-
-     {/* ---------------- PROJECTS ---------------- */}
-
-<section
-  id="projects"
-  style={{
-    padding: '80px 20px',
-    maxWidth: '1100px',
-    margin: 'auto'
-  }}
->
-
-  {/* TITLE */}
-  <h2
-    style={{
-      textAlign: 'center',
-      marginBottom: '70px'
-    }}
-  >
-    My Projects!
-  </h2>
-
-  {/* CARD */}
-  <div
-    className="project-card-custom"
-    style={{
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      gap: '50px'
-    }}
-  >
-
-    {/* LEFT IMAGE */}
-    <div
-      style={{
-        flex: 1,
-        height: '260px',
-        background: '#e2e8f0',
-        borderRadius: '18px'
-      }}
-    ></div>
-
-    {/* RIGHT CONTENT */}
-    <div style={{ flex: 1 }}>
-
-      <h3 style={{ marginBottom: '18px' }}>
-        Smart Emergency QR System
-      </h3>
-
-      <p style={{ marginBottom: '16px' }}>
-  <strong>Problem: </strong> 
-  Emergency responders often cannot access a patient's vital medical history when they are unconscious. This system bridges that gap by using a QR scan to provide instant, secure access to essential health information during critical situations.
-</p>
-
-<p style={{ marginBottom: '14px' }}>
-  <strong>Tech:</strong> Django, Django REST Framework,
-  HTML, CSS, JavaScript
-</p>
-
-      <div
         style={{
+          position: 'sticky',
+          top: 0,
+          padding: '20px 50px',
           display: 'flex',
-          gap: '12px',
-          marginTop: '22px'
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          zIndex: 1000,
+          background: 'var(--bg)'
         }}
       >
-        <button className="btn">
-          GitHub
+        <span style={{ fontSize: '1.2rem', fontWeight: '700' }}>
+          DISHA G
+        </span>
+
+        <div className="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <button onClick={toggleTheme} className="btn">
+          Toggle Mode
         </button>
+      </nav>
 
-        <button className="btn">
-          Live Demo
-        </button>
-      </div>
+      <section id="about" className="fade-in about-section">
+        <h2 className="about-title">About Me!</h2>
+        <div className="profile-circle"></div>
+        <h1 className="about-name">Disha G</h1>
 
-    </div>
+        <a 
+          href="/DishaG.pdf" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="btn resume-btn"
+        >
+          Resume
+        </a>
 
-  </div>
+        <p className="about-text">
+          Hello, I am Disha G, a Computer Science Engineering student passionate about technology and problem solving. I aspire to build a strong career in backend development and software engineering. I am interested in exploring new technologies, improving my coding skills, and staying updated with the latest industry trends. 
+        </p>
+      </section>
 
-</section>
+      <section id="skills" style={{ padding: '80px 20px', maxWidth: '1100px', margin: 'auto' }}>
+        <h2 style={{ textAlign: 'center', marginBottom: '70px' }}>My Skills!</h2>
+        <div className="skills-container">
+          <div className="skills-left">
+            <h3>Web Development</h3>
+            <p>Django REST Framework</p>
+            <p>HTML</p>
+            <p>CSS</p>
+            <p>JavaScript</p>
+          </div>
+          <div className="skills-right">
+            <h3>Languages</h3>
+            <p>C++</p>
+            <p>Python</p>
+          </div>
+        </div>
+      </section>
 
-      {/* New Contact Section */}
+      <section id="projects" style={{ padding: '80px 20px', maxWidth: '1100px', margin: 'auto' }}>
+        <h2 style={{ textAlign: 'center', marginBottom: '70px' }}>My Projects!</h2>
+        <div className="project-card-custom" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '50px' }}>
+          <div style={{ flex: 1, height: '260px', background: '#e2e8f0', borderRadius: '18px' }}></div>
+          <div style={{ flex: 1 }}>
+            <h3 style={{ marginBottom: '18px' }}>Smart Emergency QR System</h3>
+            <p style={{ marginBottom: '16px' }}>
+              <strong>Problem: </strong> Emergency responders often cannot access a patient's vital medical history when they are unconscious. This system bridges that gap by using a QR scan to provide instant, secure access to essential health information during critical situations.
+            </p>
+            <p style={{ marginBottom: '14px' }}><strong>Tech:</strong> Django, Django REST Framework, HTML, CSS, JavaScript</p>
+            <div style={{ display: 'flex', gap: '12px', marginTop: '22px' }}>
+              <button className="btn">GitHub</button>
+              <button className="btn">Live Demo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="contact" style={{ padding: '80px 20px', maxWidth: '1000px', margin: 'auto' }}>
-  
-  <div className="contact-heading">
-  <h2>Contact Me!</h2>
+        <div className="contact-heading">
+          <h2>Contact Me!</h2>
+          <p style={{ fontWeight: '500' }}>Made With 💙 by Disha G</p>
+        </div>
+        
+        <div className="contact-grid">
+          <form className="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <div className="name-email-row">
+              <div className="form-group">
+                <label>Name:</label>
+                <input type="text" name="name" placeholder="Your name" className="form-input small-input" required />
+              </div>
+              <div className="form-group">
+                <label>Email:</label>
+                <input type="email" name="email" placeholder="yourname@domain.com" className="form-input small-input" required />
+              </div>
+            </div>
 
-  <p style={{ fontWeight: '500' }}>
-    Made With 💙 by Disha G
-  </p>
-</div>
-  
-  <div className="contact-grid">
-    
-    {/* Form Side */}
-    <form className="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-      <div className="name-email-row">
+            <div className="form-group">
+              <label>Message:</label>
+              <textarea name="message" placeholder="Your message" className="form-input message-input" rows="1" required></textarea>
+            </div>
+            
+            {/* Proper spacing for Submit Button */}
+            <div style={{ marginTop: '20px' }}>
+               <button type="submit" className="form-submit-btn">Submit</button>
+            </div>
+          </form>
 
-  {/* Name */}
-  <div className="form-group">
-    <label>Name:</label>
-
-    <input
-      type="text"
-      name="name"
-      placeholder="Your name"
-      className="form-input small-input"
-      required
-    />
-  </div>
-
-  {/* Email */}
-  <div className="form-group">
-    <label>Email:</label>
-
-    <input
-      type="email"
-      name="email"
-      placeholder="yourname@domain.com"
-      className="form-input small-input"
-      required
-    />
-  </div>
-
-</div>
-
-      <div className="form-group">
-  <label>Message:</label>
-
-  <textarea
-    name="message"
-    placeholder="Your message"
-    className="form-input message-input"
-    rows="1"
-    required
-  ></textarea>
-</div>
-      
-      <button type="submit" className="form-submit-btn">Submit</button>
-    </form>
-
-    {/* Social Side */}
-<div className="social-container">
-
-  <h3>Social Media!</h3>
-
-  <div className="social-links-row">
-
-    {/* LinkedIn */}
-    <a href="#" className="social-btn linkedin">
-      <img src="/linkedin.png" alt="LinkedIn" className="social-icon" />
-    </a>
-
-    {/* Twitter */}
-    <a href="#" className="social-btn twitter">
-      <img src="/twitter.png" alt="Twitter" className="social-icon" />
-    </a>
-
-    {/* GitHub */}
-    <a href="#" className="social-btn github">
-      <img src="/github.png" alt="GitHub" className="social-icon" />
-    </a>
-
-    {/* Codolio */}
-    <a href="#" className="social-btn codolio">
-      <img src="/codolio.png" alt="Codolio" className="social-icon" />
-    </a>
-
-    {/* Message */}
-    <a href="#" className="social-btn msg">
-      <img src="/msg.png" alt="Message" className="social-icon" />
-    </a>
-
-  </div>
-</div>
-
-  </div>
-</section>
+          <div className="social-container">
+            <h3>Social Media!</h3>
+            <div className="social-links-row">
+              <a href="#" className="social-btn linkedin"><img src="/linkedin.png" alt="LinkedIn" className="social-icon" /></a>
+              <a href="#" className="social-btn twitter"><img src="/twitter.png" alt="Twitter" className="social-icon" /></a>
+              <a href="#" className="social-btn github"><img src="/github.png" alt="GitHub" className="social-icon" /></a>
+              <a href="#" className="social-btn codolio"><img src="/codolio.png" alt="Codolio" className="social-icon" /></a>
+              <a href="#" className="social-btn msg"><img src="/msg.png" alt="Message" className="social-icon" /></a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
