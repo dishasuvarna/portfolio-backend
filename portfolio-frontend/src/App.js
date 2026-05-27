@@ -95,18 +95,52 @@ function App() {
       <section id="projects" style={{ padding: '80px 20px', maxWidth: '1100px', margin: 'auto' }}>
         <h2 style={{ textAlign: 'center', marginBottom: '70px' }}>My Projects!</h2>
         <div className="project-card-custom" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '50px' }}>
-          <div style={{ flex: 1, height: '260px', background: '#e2e8f0', borderRadius: '18px' }}></div>
-          <div style={{ flex: 1 }}>
-            <h3 style={{ marginBottom: '18px' }}>Smart Emergency QR System</h3>
-            <p style={{ marginBottom: '16px' }}>
-              <strong>Problem: </strong> Emergency responders often cannot access a patient's vital medical history when they are unconscious. This system bridges that gap by using a QR scan to provide instant, secure access to essential health information during critical situations.
-            </p>
-            <p style={{ marginBottom: '14px' }}><strong>Tech:</strong> Django, Django REST Framework, HTML, CSS, JavaScript</p>
-            <div style={{ display: 'flex', gap: '12px', marginTop: '22px' }}>
-              <button className="btn">GitHub</button>
-              <button className="btn">Live Demo</button>
-            </div>
-          </div>
+          
+          
+          <img 
+  src="/smart-qr.png" 
+  alt="Smart Emergency QR System" 
+  style={{ flex: 1, height: '260px', objectFit: 'cover', borderRadius: '18px' }} 
+/>
+
+
+          {/* RIGHT CONTENT */}
+<div style={{ flex: 1 }}>
+  <h3 style={{ marginBottom: '18px' }}>
+    Smart Emergency QR System
+  </h3>
+
+  <p style={{ marginBottom: '16px' }}>
+    <strong>Problem: </strong> 
+    Emergency responders often cannot access a patient's vital medical history when they are unconscious. This system bridges that gap by using a QR scan to provide instant, secure access to essential health information during critical situations.
+  </p>
+
+  <p style={{ marginBottom: '14px' }}>
+    <strong>Tech:</strong> Django, Django REST Framework, HTML, CSS, JavaScript
+  </p>
+
+  <div style={{ display: 'flex', gap: '12px', marginTop: '22px' }}>
+    {/* GitHub Link */}
+    <a 
+      href="https://github.com/dishasuvarna/django-myproject" 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      className="btn"
+    >
+      GitHub
+    </a>
+
+    {/* Live Demo Link */}
+    <a 
+      href="https://YOUR_LIVE_SITE_URL" 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      className="btn"
+    >
+      Live Demo
+    </a>
+  </div>
+</div>
         </div>
       </section>
 
