@@ -74,35 +74,39 @@ function App() {
         </p>
       </section>
 
-      <section id="skills" style={{ padding: '80px 20px', maxWidth: '1100px', margin: 'auto' }}>
-        <h2 style={{ textAlign: 'center', marginBottom: '70px' }}>My Skills!</h2>
-        <div className="skills-container">
-          <div className="skills-left">
-            <h3>Web Development</h3>
-            <p>Django REST Framework</p>
-            <p>HTML</p>
-            <p>CSS</p>
-            <p>JavaScript</p>
-          </div>
-          <div className="skills-right">
-            <h3>Languages</h3>
-            <p>C++</p>
-            <p>Python</p>
-          </div>
-        </div>
-      </section>
+      <section id="skills" style={{ padding: '80px 20px', maxWidth: '800px', margin: 'auto' }}>
+  <h2 style={{ textAlign: 'center', marginBottom: '50px' }}>My Skills!</h2>
+  
+  {/* Flex container set to column to stack items vertically */}
+  <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
+    
+    <div style={{ textAlign: 'center' }}>
+      <h3 style={{ marginBottom: '10px' }}>Frontend Development</h3>
+      <p style={{ margin: 0 }}>HTML, CSS, JavaScript</p>
+    </div>
+
+    <div style={{ textAlign: 'center' }}>
+      <h3 style={{ marginBottom: '10px' }}>Backend Development</h3>
+      <p style={{ margin: 0 }}>Python, Django, Django REST Framework</p>
+    </div>
+
+    <div style={{ textAlign: 'center' }}>
+      <h3 style={{ marginBottom: '10px' }}>Database</h3>
+      <p style={{ margin: 0 }}>MySQL</p>
+    </div>
+
+    <div style={{ textAlign: 'center' }}>
+      <h3 style={{ marginBottom: '10px' }}>Core Fundamentals</h3>
+      <p style={{ margin: 0 }}>C++ (Data Structures & Algorithms)</p>
+    </div>
+    
+  </div>
+</section>
 
       <section id="projects" style={{ padding: '80px 20px', maxWidth: '1100px', margin: 'auto' }}>
         <h2 style={{ textAlign: 'center', marginBottom: '70px' }}>My Projects!</h2>
         <div className="project-card-custom" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '50px' }}>
-          
-          
-          <img 
-  src="/smart-qr.png" 
-  alt="Smart Emergency QR System" 
-  style={{ flex: 1, height: '260px', objectFit: 'cover', borderRadius: '18px' }} 
-/>
-
+          <div style={{ flex: 1, height: '260px', background: '#e2e8f0', borderRadius: '18px' }}></div>
 
           {/* RIGHT CONTENT */}
 <div style={{ flex: 1 }}>
@@ -116,7 +120,7 @@ function App() {
   </p>
 
   <p style={{ marginBottom: '14px' }}>
-    <strong>Tech:</strong> Django, Django REST Framework, HTML, CSS, JavaScript
+    <strong>Tech:</strong> Django, Django REST Framework, MySQL, HTML, CSS, JavaScript
   </p>
 
   <div style={{ display: 'flex', gap: '12px', marginTop: '22px' }}>
