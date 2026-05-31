@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import './App.css';
+import { FaLinkedinIn, FaGithub, FaCode, FaEnvelope } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 
 const Project = ({ title, problem, tech, reverse }) => (
   <div className={`project-card ${reverse ? 'reverse' : ''}`} style={{ display: 'flex', gap: '40px', alignItems: 'center', marginBottom: '80px' }}>
@@ -155,6 +157,7 @@ function App() {
         </div>
         
         <div className="contact-grid">
+          {/* LEFT SIDE: Contact Form */}
           <form className="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
             <div className="name-email-row">
               <div className="form-group">
@@ -172,20 +175,30 @@ function App() {
               <textarea name="message" placeholder="Your message" className="form-input message-input" rows="1" required></textarea>
             </div>
             
-            {/* Proper spacing for Submit Button */}
             <div style={{ marginTop: '20px' }}>
                <button type="submit" className="form-submit-btn">Submit</button>
             </div>
           </form>
 
+          {/* RIGHT SIDE: Social Media Icons (Matching your image!) */}
           <div className="social-container">
             <h3>Social Media!</h3>
             <div className="social-links-row">
-              <a href="#" className="social-btn linkedin"><img src="/linkedin.png" alt="LinkedIn" className="social-icon" /></a>
-              <a href="#" className="social-btn twitter"><img src="/twitter.png" alt="Twitter" className="social-icon" /></a>
-              <a href="#" className="social-btn github"><img src="/github.png" alt="GitHub" className="social-icon" /></a>
-              <a href="#" className="social-btn codolio"><img src="/codolio.png" alt="Codolio" className="social-icon" /></a>
-              <a href="#" className="social-btn msg"><img src="/msg.png" alt="Message" className="social-icon" /></a>
+              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" className="social-btn linkedin">
+                <FaLinkedinIn />
+              </a>
+              <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" className="social-btn twitter">
+                <FaXTwitter />
+              </a>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" className="social-btn github">
+                <FaGithub />
+              </a>
+              <a href="https://codolio.com/" target="_blank" rel="noopener noreferrer" className="social-btn codolio">
+                <FaCode />
+              </a>
+              <a href="mailto:your.email@example.com" className="social-btn msg">
+                <FaEnvelope />
+              </a>
             </div>
           </div>
         </div>

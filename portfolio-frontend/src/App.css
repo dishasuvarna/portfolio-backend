@@ -269,16 +269,19 @@ body {
   margin-top: 18px;
 }
 
+/* Replace your current .social-btn with this */
+/* Replace your current .social-btn with this */
 .social-btn {
-  border: 1px solid var(--text);
-  border-radius: 4px;
-  width: 42px;
-  height: 42px;
+  border: none; /* Removes the border */
+  width: 40px; 
+  height: 40px;
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: var(--transition);
   background: transparent;
+  color: var(--text);
+  font-size: 1.8rem; /* Slightly larger icon to balance the lack of border */
+  transition: all 0.3s ease;
 }
 
 .social-icon {
@@ -290,12 +293,12 @@ body {
 .social-btn:hover { transform: translateY(-2px); }
 .social-btn:hover .social-icon { filter: brightness(0) invert(1); }
 
-.social-btn.linkedin:hover { background: #0077B5; border-color: #0077B5; }
-.social-btn.twitter:hover { background: #000000; border-color: #000000; }
-.social-btn.github:hover { background: #6e5494; border-color: #6e5494; }
-.social-btn.codolio:hover { background: #22c55e; border-color: #22c55e; }
-.social-btn.msg:hover { background: #F97316; border-color: #F97316; }
+/* Keep this exactly as it is in your App.css! */
+.social-btn.linkedin:hover { border-color: #0077B5; color: #0077B5; }
 
+.social-btn.github:hover { border-color: #8a63d2; color: #8a63d2; }
+.social-btn.codolio:hover { border-color: #22c55e; color: #22c55e; }
+.social-btn.msg:hover { border-color: #F97316; color: #F97316; }
 [data-theme='dark'] .social-icon { filter: invert(1); }
 
 /* RESPONSIVE */
