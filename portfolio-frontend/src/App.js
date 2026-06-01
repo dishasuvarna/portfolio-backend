@@ -2,6 +2,19 @@ import React, { useState } from 'react';
 import './App.css';
 import { FaLinkedinIn, FaGithub, FaCode, FaEnvelope } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
+import SkillsSection from './components/Skills'; // Here is the link to your new skills component
+
+// Strict heading configuration to guarantee absolute 1.6rem sizing symmetry
+const exactHeadingStyle = {
+  textAlign: 'center',
+  fontSize: '1.6rem',
+  fontWeight: '700',
+  textTransform: 'none',
+  letterSpacing: 'normal',
+  margin: '0 auto 50px auto',
+  padding: '0',
+  lineHeight: '1.2'
+};
 
 const Project = ({ title, problem, tech, reverse }) => (
   <div className={`project-card ${reverse ? 'reverse' : ''}`} style={{ display: 'flex', gap: '40px', alignItems: 'center', marginBottom: '80px' }}>
@@ -58,7 +71,8 @@ function App() {
       </nav>
 
       <section id="about" className="fade-in about-section">
-        <h2 className="about-title">About Me!</h2>
+        {/* Applied unified styling layout directly */}
+        <h2 style={exactHeadingStyle}>About Me!</h2>
         <div className="profile-circle"></div>
         <h1 className="about-name">Disha G</h1>
 
@@ -76,84 +90,61 @@ function App() {
         </p>
       </section>
 
-      <section id="skills" style={{ padding: '80px 20px', maxWidth: '800px', margin: 'auto' }}>
-  <h2 style={{ textAlign: 'center', marginBottom: '50px' }}>My Skills!</h2>
-  
-  {/* Flex container set to column to stack items vertically */}
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
-    
-    <div style={{ textAlign: 'center' }}>
-      <h3 style={{ marginBottom: '10px' }}>Frontend Development</h3>
-      <p style={{ margin: 0 }}>HTML, CSS, JavaScript</p>
-    </div>
-
-    <div style={{ textAlign: 'center' }}>
-      <h3 style={{ marginBottom: '10px' }}>Backend Development</h3>
-      <p style={{ margin: 0 }}>Python, Django, Django REST Framework</p>
-    </div>
-
-    <div style={{ textAlign: 'center' }}>
-      <h3 style={{ marginBottom: '10px' }}>Database</h3>
-      <p style={{ margin: 0 }}>MySQL</p>
-    </div>
-
-    <div style={{ textAlign: 'center' }}>
-      <h3 style={{ marginBottom: '10px' }}>Core Fundamentals</h3>
-      <p style={{ margin: 0 }}>C++ (Data Structures & Algorithms)</p>
-    </div>
-    
-  </div>
-</section>
+      {/* The text section has been completely replaced with your interactive image layout component */}
+      <SkillsSection />
 
       <section id="projects" style={{ padding: '80px 20px', maxWidth: '1100px', margin: 'auto' }}>
-        <h2 style={{ textAlign: 'center', marginBottom: '70px' }}>My Projects!</h2>
+        {/* Enforced unified style block rules */}
+        <h2 style={exactHeadingStyle}>My Projects!</h2>
+        
         <div className="project-card-custom" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '50px' }}>
           <div style={{ flex: 1, height: '260px', background: '#e2e8f0', borderRadius: '18px' }}></div>
 
           {/* RIGHT CONTENT */}
-<div style={{ flex: 1 }}>
-  <h3 style={{ marginBottom: '18px' }}>
-    Smart Emergency QR System
-  </h3>
+          <div style={{ flex: 1 }}>
+            <h3 style={{ marginBottom: '18px' }}>
+              Smart Emergency QR System
+            </h3>
 
-  <p style={{ marginBottom: '16px' }}>
-    <strong>Problem: </strong> 
-    Emergency responders often cannot access a patient's vital medical history when they are unconscious. This system bridges that gap by using a QR scan to provide instant, secure access to essential health information during critical situations.
-  </p>
+            <p style={{ marginBottom: '16px' }}>
+              <strong>Problem: </strong> 
+              Emergency responders often cannot access a patient's vital medical history when they are unconscious. This system bridges that gap by using a QR scan to provide instant, secure access to essential health information during critical situations.
+            </p>
 
-  <p style={{ marginBottom: '14px' }}>
-    <strong>Tech:</strong> Django, Django REST Framework, MySQL, HTML, CSS, JavaScript
-  </p>
+            <p style={{ marginBottom: '14px' }}>
+              <strong>Tech:</strong> Django, Django REST Framework, MySQL, HTML, CSS, JavaScript
+            </p>
 
-  <div style={{ display: 'flex', gap: '12px', marginTop: '22px' }}>
-    {/* GitHub Link */}
-    <a 
-      href="https://github.com/dishasuvarna/django-myproject" 
-      target="_blank" 
-      rel="noopener noreferrer" 
-      className="btn"
-    >
-      GitHub
-    </a>
+            <div style={{ display: 'flex', gap: '12px', marginTop: '22px' }}>
+              {/* GitHub Link */}
+              <a 
+                href="https://github.com/dishasuvarna/django-myproject" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="btn"
+              >
+                GitHub
+              </a>
 
-    {/* Live Demo Link */}
-    <a 
-      href="https://YOUR_LIVE_SITE_URL" 
-      target="_blank" 
-      rel="noopener noreferrer" 
-      className="btn"
-    >
-      Live Demo
-    </a>
-  </div>
-</div>
+              {/* Live Demo Link */}
+              <a 
+                href="https://YOUR_LIVE_SITE_URL" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="btn"
+              >
+                Live Demo
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
       <section id="contact" style={{ padding: '80px 20px', maxWidth: '1000px', margin: 'auto' }}>
-        <div className="contact-heading">
-          <h2>Contact Me!</h2>
-          <p style={{ fontWeight: '500' }}>Made With 💙 by Disha G</p>
+        <div className="contact-heading" style={{ textAlign: 'center' }}>
+          {/* Enforced unified style block rules */}
+          <h2 style={exactHeadingStyle}>Contact Me!</h2>
+          <p style={{ fontWeight: '500', marginTop: '-35px', marginBottom: '50px' }}>Made With 💙 by Disha G</p>
         </div>
         
         <div className="contact-grid">
@@ -180,7 +171,7 @@ function App() {
             </div>
           </form>
 
-          {/* RIGHT SIDE: Social Media Icons (Matching your image!) */}
+          {/* RIGHT SIDE: Social Media Icons */}
           <div className="social-container">
             <h3>Social Media!</h3>
             <div className="social-links-row">
@@ -197,13 +188,13 @@ function App() {
                 <FaCode />
               </a>
               <a 
-  href="https://mail.google.com/mail/?view=cm&fs=1&to=dishagsuvarna@gmail.com" 
-  target="_blank" 
-  rel="noopener noreferrer" 
-  className="social-btn msg"
->
-  <FaEnvelope />
-</a>
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=dishagsuvarna@gmail.com" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="social-btn msg"
+              >
+                <FaEnvelope />
+              </a>
             </div>
           </div>
         </div>

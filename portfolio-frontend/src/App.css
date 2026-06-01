@@ -22,7 +22,17 @@ body {
   margin: 0;
   line-height: 1.6;
 }
-
+/* ---------------- UNIFIED SECTION HEADINGS ---------------- */
+.section-title {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  margin: 0 auto 50px auto;
+  line-height: 1.2;
+  color: var(--text);
+}
 /* ---------------- NAVIGATION ---------------- */
 
 .nav-links {
@@ -69,13 +79,6 @@ body {
 .about-section {
   text-align: center;
   padding: 90px 20px 130px;
-}
-
-.about-title {
-  font-size: 1.8rem;
-  font-weight: 700;
-  margin-bottom: 32px;
-  color: var(--text);
 }
 
 .profile-circle {
@@ -216,15 +219,18 @@ body {
 .contact-heading {
   text-align: center;
   width: 100%;
-  margin-bottom: 55px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
-.contact-heading h2 { margin: 0; }
-.contact-heading p { margin-top: 12px; }
+/* Adjusted subtitling margins to clean up spacing beneath the unified title */
+.contact-heading p { 
+  font-weight: 500;
+  margin-top: -35px; 
+  margin-bottom: 50px;
+}
 
 .contact-form { display: flex; flex-direction: column; }
 
@@ -269,10 +275,8 @@ body {
   margin-top: 18px;
 }
 
-/* Replace your current .social-btn with this */
-/* Replace your current .social-btn with this */
 .social-btn {
-  border: none; /* Removes the border */
+  border: none; 
   width: 40px; 
   height: 40px;
   display: flex;
@@ -280,7 +284,7 @@ body {
   align-items: center;
   background: transparent;
   color: var(--text);
-  font-size: 1.8rem; /* Slightly larger icon to balance the lack of border */
+  font-size: 1.8rem; 
   transition: all 0.3s ease;
 }
 
@@ -293,7 +297,6 @@ body {
 .social-btn:hover { transform: translateY(-2px); }
 .social-btn:hover .social-icon { filter: brightness(0) invert(1); }
 
-/* Keep this exactly as it is in your App.css! */
 .social-btn.linkedin:hover { border-color: #0077B5; color: #0077B5; }
 .social-btn.github:hover { border-color: #8a63d2; color: #8a63d2; }
 .social-btn.codolio:hover { border-color: #22c55e; color: #22c55e; }
