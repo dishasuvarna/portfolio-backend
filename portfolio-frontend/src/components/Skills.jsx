@@ -51,37 +51,71 @@ const techSkills = [
 ];
 
 export default function SkillsSection() {
+  const topFive = techSkills.slice(0, 5);
+  const bottomThree = techSkills.slice(5);
+
+  // Enforced dimensional rule block to make everything perfectly square/uniform
+  const unifiedCardStyle = {
+    flex: '0 0 auto',
+    width: '170px',       // Hardcoded width so no box stretches wider than others
+    minHeight: '160px',   // Hardcoded min-height to accommodate longer text wraps cleanly
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    boxSizing: 'border-box'
+  };
+
   return (
-    /* Matches your exact original section container parameters */
-    <section id="skills" style={{ padding: '80px 20px', maxWidth: '800px', margin: 'auto' }}>
+    <section id="skills" style={{ padding: '80px 20px', maxWidth: '1100px', margin: 'auto' }}>
+      <h2 className="section-title">My Skills!</h2>
       
-      {/* Fixed: Explicit inline style configuration to perfectly match the 1.6rem scale */}
-      <h2 style={{ 
-        textAlign: 'center', 
-        fontSize: '1.6rem',
-        fontWeight: '700',
-        textTransform: 'none',
-        letterSpacing: 'normal',
-        margin: '0 auto 50px auto',
-        padding: '0',
-        lineHeight: '1.2'
-      }}>
-        My Skills!
-      </h2>
-      
-      <div className="skills-grid">
-        {techSkills.map((skill, index) => (
-          <div key={index} className="skill-card">
-            <div className="icon-wrapper">
-              {skill.isSvgComponent ? (
-                skill.icon
-              ) : (
-                <img src={skill.icon} alt={`${skill.name} logo`} className="skill-icon" />
-              )}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '25px', alignItems: 'center' }}>
+        
+        {/* ROW 1: First 5 Skills */}
+        <div style={{ 
+          display: 'flex', 
+          flexWrap: 'wrap', 
+          justifyContent: 'center', 
+          gap: '25px', 
+          width: '100%'
+        }}>
+          {topFive.map((skill, index) => (
+            <div key={index} className="skill-card" style={unifiedCardStyle}>
+              <div className="icon-wrapper">
+                {skill.isSvgComponent ? (
+                  skill.icon
+                ) : (
+                  <img src={skill.icon} alt={`${skill.name} logo`} className="skill-icon" />
+                )}
+              </div>
+              <p className="skill-name" style={{ textAlign: 'center', margin: '10px 0 0 0' }}>{skill.name}</p>
             </div>
-            <p className="skill-name">{skill.name}</p>
-          </div>
-        ))}
+          ))}
+        </div>
+
+        {/* ROW 2: 3 Skills - Centered & perfectly locked to the same box measurements */}
+        <div style={{ 
+          display: 'flex', 
+          flexWrap: 'wrap', 
+          justifyContent: 'center', 
+          gap: '25px', 
+          width: '100%'
+        }}>
+          {bottomThree.map((skill, index) => (
+            <div key={index} className="skill-card" style={unifiedCardStyle}>
+              <div className="icon-wrapper">
+                {skill.isSvgComponent ? (
+                  skill.icon
+                ) : (
+                  <img src={skill.icon} alt={`${skill.name} logo`} className="skill-icon" />
+                )}
+              </div>
+              <p className="skill-name" style={{ textAlign: 'center', margin: '10px 0 0 0' }}>{skill.name}</p>
+            </div>
+          ))}
+        </div>
+
       </div>
     </section>
   );
