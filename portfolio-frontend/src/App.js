@@ -149,27 +149,27 @@ function App() {
         
         <div className="contact-grid">
           {/* LEFT SIDE: Contact Form */}
-          <form className="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-            <div className="name-email-row">
-              <div className="form-group">
-                <label>Name:</label>
-                <input type="text" name="name" placeholder="Your name" className="form-input small-input" required />
-              </div>
-              <div className="form-group">
-                <label>Email:</label>
-                <input type="email" name="email" placeholder="yourname@domain.com" className="form-input small-input" required />
-              </div>
-            </div>
+<form className="contact-form" action="https://formspree.io/f/xpqngbbp" method="POST">
+  <div className="name-email-row">
+    <div className="form-group">
+      <label>Name:</label>
+      <input type="text" name="name" placeholder="Your name" className="form-input small-input" required />
+    </div>
+    <div className="form-group">
+      <label>Email:</label>
+      <input type="email" name="email" placeholder="yourname@domain.com" className="form-input small-input" required />
+    </div>
+  </div>
 
-            <div className="form-group">
-              <label>Message:</label>
-              <textarea name="message" placeholder="Your message" className="form-input message-input" rows="1" required></textarea>
-            </div>
-            
-            <div style={{ marginTop: '20px' }}>
-               <button type="submit" className="form-submit-btn">Submit</button>
-            </div>
-          </form>
+  <div className="form-group">
+    <label>Message:</label>
+    <textarea name="message" placeholder="Your message" className="form-input message-input" rows="1" required></textarea>
+  </div>
+  
+  <div style={{ marginTop: '20px' }}>
+     <button type="submit" className="form-submit-btn">Submit</button>
+  </div>
+</form>
 
           {/* RIGHT SIDE: Social Media Icons */}
           <div className="social-container">
@@ -188,7 +188,7 @@ function App() {
                 <FaCode />
               </a>
               <a 
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=dishagsuvarna@gmail.com" 
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=yourname@gmail.com" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="social-btn msg"
