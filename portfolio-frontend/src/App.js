@@ -184,21 +184,26 @@ function App() {
           <div className="social-container">
             <h3>Social Media!</h3>
             <div className="social-links-row">
-              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" className="social-btn linkedin">
+              <a href="https://www.linkedin.com/in/disha-g/" target="_blank" rel="noopener noreferrer" className="social-btn linkedin">
                 <FaLinkedinIn />
               </a>
-              <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" className="social-btn twitter">
+              <a href="https://x.com/DISHAG_13" target="_blank" rel="noopener noreferrer" className="social-btn twitter">
                 <FaXTwitter />
               </a>
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" className="social-btn github">
+              <a href="https://github.com/dishasuvarna" target="_blank" rel="noopener noreferrer" className="social-btn github">
                 <FaGithub />
               </a>
-              <a href="https://codolio.com/" target="_blank" rel="noopener noreferrer" className="social-btn codolio">
+              <a href="https://codolio.com/profile/Student_Disha" target="_blank" rel="noopener noreferrer" className="social-btn codolio">
                 <FaCode />
               </a>
-              <a href="mailto:your.email@example.com" className="social-btn msg">
-                <FaEnvelope />
-              </a>
+              <a 
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=dishagsuvarna@gmail.com" 
+  target="_blank" 
+  rel="noopener noreferrer" 
+  className="social-btn msg"
+>
+  <FaEnvelope />
+</a>
             </div>
           </div>
         </div>
