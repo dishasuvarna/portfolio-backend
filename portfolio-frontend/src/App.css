@@ -250,7 +250,8 @@ body {
 
 .form-group { 
   display: flex; 
-  flex-direction: column; 
+  flex-direction: column;
+  position: relative;
 }
 
 /* Base Form Label Styling to maintain professional alignment */
@@ -262,8 +263,14 @@ body {
 }
 
 .small-input { width: 190px; }
-.message-input { width: 412px; }
-
+.message-input { 
+  width: 412px; 
+  height: 35px;        
+  line-height: 1.2;    
+  padding-top: 8px;    
+  padding-bottom: 8px; 
+  overflow: hidden;    
+}
 .form-input {
   padding: 8px 0;
   background: transparent;
@@ -274,6 +281,7 @@ body {
   outline: none;
   display: block;
   resize: none;
+  box-sizing: border-box; /* Ensures padding doesn't distort the line width */
   transition: border-color 0.3s ease;
 }
 
@@ -281,7 +289,6 @@ body {
 .form-input:focus {
   border-bottom-color: var(--accent);
 }
-
 /* ---------------- SOCIAL SIDE ---------------- */
 .social-container {
   display: flex;
