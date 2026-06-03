@@ -1,10 +1,11 @@
-:root {
+:root, [data-theme='light'] {
   --bg: #ffffff;
   --text: #1a1a1a;
   --card: #f8f9fa;
   --shadow: 0 4px 20px rgba(0,0,0,0.05);
   --accent: #2563eb;
   --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --toggle-hover: rgba(0, 0, 0, 0.05);
 }
 
 [data-theme='dark'] {
@@ -12,6 +13,7 @@
   --text: #f8f9fa;
   --card: #1e1e1e;
   --shadow: 0 4px 20px rgba(0,0,0,0.3);
+  --toggle-hover: rgba(255, 255, 255, 0.1);
 }
 
 body {
@@ -22,6 +24,7 @@ body {
   margin: 0;
   line-height: 1.6;
 }
+
 /* ---------------- UNIFIED SECTION HEADINGS ---------------- */
 .section-title {
   text-align: center;
@@ -33,15 +36,14 @@ body {
   line-height: 1.2;
   color: var(--text);
 }
-/* ---------------- NAVIGATION ---------------- */
 
+/* ---------------- NAVIGATION ---------------- */
 .nav-links {
   display: flex;
   gap: 34px;
 }
 
 /* LINKS */
-
 .nav-links a {
   text-decoration: none;
   color: var(--text);
@@ -52,13 +54,11 @@ body {
 }
 
 /* HOVER */
-
 .nav-links a:hover {
   color: #2563eb; 
 }
 
 /* UNDERLINE EFFECT */
-
 .nav-links a::after {
   content: '';
   position: absolute;
@@ -74,8 +74,17 @@ body {
   width: 100%;
 }
 
-/* ---------------- ABOUT SECTION ---------------- */
+/* ---------------- INTERACTIVE THEME TOGGLE BUTTON ---------------- */
+.theme-toggle-btn {
+  transition: background-color 0.2s ease, transform 0.2s ease !important;
+}
 
+.theme-toggle-btn:hover {
+  background-color: var(--toggle-hover) !important;
+  transform: scale(1.05);
+}
+
+/* ---------------- ABOUT SECTION ---------------- */
 .about-section {
   text-align: center;
   padding: 90px 20px 130px;
@@ -106,7 +115,6 @@ body {
 }
 
 /* ---------------- UNIFIED BUTTON STYLE ---------------- */
-
 /* Applies the Submit button shape/padding/curve to all buttons */
 .resume-btn, 
 .btn, 
@@ -151,7 +159,6 @@ body {
 }
 
 /* ---------------- DESCRIPTION ---------------- */
-
 .about-text {
   max-width: 1050px;
   margin: 38px auto 0;
@@ -169,7 +176,6 @@ body {
 }
 
 /* ---------------- SKILLS SECTION ---------------- */
-
 .skills-container {
   display: flex;
   justify-content: space-between;
@@ -194,7 +200,6 @@ body {
 }
 
 /* ---------------- PROJECT SECTION ---------------- */
-
 .project-card-custom {
   padding: 35px;
   border-radius: 16px;
@@ -232,7 +237,10 @@ body {
   margin-bottom: 50px;
 }
 
-.contact-form { display: flex; flex-direction: column; }
+.contact-form { 
+  display: flex; 
+  flex-direction: column; 
+}
 
 .name-email-row {
   display: flex;
@@ -240,7 +248,18 @@ body {
   margin-bottom: 26px;
 }
 
-.form-group { display: flex; flex-direction: column; }
+.form-group { 
+  display: flex; 
+  flex-direction: column; 
+}
+
+/* Base Form Label Styling to maintain professional alignment */
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
 
 .small-input { width: 190px; }
 .message-input { width: 412px; }
@@ -255,12 +274,15 @@ body {
   outline: none;
   display: block;
   resize: none;
+  transition: border-color 0.3s ease;
 }
 
-/* Submit button is handled by the unified button style block above */
+/* Focus underline micro-interaction */
+.form-input:focus {
+  border-bottom-color: var(--accent);
+}
 
 /* ---------------- SOCIAL SIDE ---------------- */
-
 .social-container {
   display: flex;
   flex-direction: column;
@@ -301,10 +323,10 @@ body {
 .social-btn.github:hover { border-color: #8a63d2; color: #8a63d2; }
 .social-btn.codolio:hover { border-color: #22c55e; color: #22c55e; }
 .social-btn.msg:hover { border-color: #F97316; color: #F97316; }
+
 [data-theme='dark'] .social-icon { filter: invert(1); }
 
-/* RESPONSIVE */
-
+/* RESPONSIVE LAYOUT */
 @media (max-width: 900px) {
   .contact-grid {
     flex-direction: column;
@@ -314,6 +336,9 @@ body {
   .name-email-row {
     flex-direction: column;
     gap: 25px;
+    width: 100%;
   }
-  .small-input, .message-input { width: 100%; }
+  .small-input, .message-input { 
+    width: 100%; 
+  }
 }

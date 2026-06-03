@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
 import { FaLinkedinIn, FaGithub, FaCode, FaEnvelope } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
@@ -34,10 +34,13 @@ const Project = ({ title, problem, tech, reverse }) => (
 function App() {
   const [theme, setTheme] = useState('light');
 
+  // Syncing theme toggle cleanly with HTML data attributes
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
+    setTheme(theme === 'light' ? 'dark' : 'light');
   };
 
   return (
@@ -65,13 +68,47 @@ function App() {
           <a href="#contact">Contact</a>
         </div>
 
-        <button onClick={toggleTheme} className="btn">
-          Toggle Mode
+        {/* Dynamic Monochromatic Sun/Moon Toggle Icon Button */}
+        <button 
+          onClick={toggleTheme} 
+          className="theme-toggle-btn"
+          aria-label="Toggle theme"
+          style={{
+            background: 'transparent',
+            border: 'none',
+            cursor: 'pointer',
+            padding: '8px',
+            borderRadius: '50%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: '40px',
+            height: '40px'
+          }}
+        >
+          {theme === 'light' ? (
+            /* Pure Black Sun Icon for Light Background */
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.22" x2="5.64" y2="17.78"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          ) : (
+            /* Pure White Moon Icon for Dark Background */
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          )}
         </button>
       </nav>
 
       <section id="about" className="fade-in about-section">
-        {/* Applied unified styling layout directly */}
         <h2 style={exactHeadingStyle}>About Me!</h2>
         <div className="profile-circle"></div>
         <h1 className="about-name">Disha G</h1>
@@ -90,17 +127,14 @@ function App() {
         </p>
       </section>
 
-      {/* The text section has been completely replaced with your interactive image layout component */}
       <SkillsSection />
 
       <section id="projects" style={{ padding: '80px 20px', maxWidth: '1100px', margin: 'auto' }}>
-        {/* Enforced unified style block rules */}
         <h2 style={exactHeadingStyle}>My Projects!</h2>
         
         <div className="project-card-custom" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '50px' }}>
           <div style={{ flex: 1, height: '260px', background: '#e2e8f0', borderRadius: '18px' }}></div>
 
-          {/* RIGHT CONTENT */}
           <div style={{ flex: 1 }}>
             <h3 style={{ marginBottom: '18px' }}>
               Smart Emergency QR System
@@ -116,7 +150,6 @@ function App() {
             </p>
 
             <div style={{ display: 'flex', gap: '12px', marginTop: '22px' }}>
-              {/* GitHub Link */}
               <a 
                 href="https://github.com/dishasuvarna/django-myproject" 
                 target="_blank" 
@@ -126,7 +159,6 @@ function App() {
                 GitHub
               </a>
 
-              {/* Live Demo Link */}
               <a 
                 href="https://YOUR_LIVE_SITE_URL" 
                 target="_blank" 
@@ -142,34 +174,33 @@ function App() {
 
       <section id="contact" style={{ padding: '80px 20px', maxWidth: '1000px', margin: 'auto' }}>
         <div className="contact-heading" style={{ textAlign: 'center' }}>
-          {/* Enforced unified style block rules */}
           <h2 style={exactHeadingStyle}>Contact Me!</h2>
           <p style={{ fontWeight: '500', marginTop: '-35px', marginBottom: '50px' }}>Made With 💙 by Disha G</p>
         </div>
         
         <div className="contact-grid">
           {/* LEFT SIDE: Contact Form */}
-<form className="contact-form" action="https://formspree.io/f/xpqngbbp" method="POST">
-  <div className="name-email-row">
-    <div className="form-group">
-      <label>Name:</label>
-      <input type="text" name="name" placeholder="Your name" className="form-input small-input" required />
-    </div>
-    <div className="form-group">
-      <label>Email:</label>
-      <input type="email" name="email" placeholder="yourname@domain.com" className="form-input small-input" required />
-    </div>
-  </div>
+          <form className="contact-form" action="https://formspree.io/f/xpqngbbp" method="POST">
+            <div className="name-email-row">
+              <div className="form-group">
+                <label htmlFor="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Your name" className="form-input small-input" required />
+              </div>
+              <div className="form-group">
+                <label htmlFor="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="yourname@domain.com" className="form-input small-input" required />
+              </div>
+            </div>
 
-  <div className="form-group">
-    <label>Message:</label>
-    <textarea name="message" placeholder="Your message" className="form-input message-input" rows="1" required></textarea>
-  </div>
-  
-  <div style={{ marginTop: '20px' }}>
-     <button type="submit" className="form-submit-btn">Submit</button>
-  </div>
-</form>
+            <div className="form-group">
+              <label htmlFor="message">Message:</label>
+              <textarea id="message" name="message" placeholder="Your message" className="form-input message-input" rows="5" required></textarea>
+            </div>
+            
+            <div style={{ marginTop: '20px' }}>
+               <button type="submit" className="form-submit-btn">Submit</button>
+            </div>
+          </form>
 
           {/* RIGHT SIDE: Social Media Icons */}
           <div className="social-container">
