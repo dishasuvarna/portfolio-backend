@@ -142,7 +142,12 @@ function App() {
     </div>
 
     {/* Left Card - Stretches to match ONLY the text height (Row 2) */}
-    <div className="project-image-left"></div>
+    {/* <div className="project-image-left"></div> */}
+<img 
+  src={require('./assets/qr-project-collage.jpeg')} 
+  alt="Smart Emergency QR System - patient QR scan and doctor dashboard with AI-summarized medical history"
+  className="project-image-left"
+/>
 
     {/* Text Content (Right Side, Middle) */}
     <div className="project-text-wrapper">

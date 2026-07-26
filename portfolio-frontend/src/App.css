@@ -308,11 +308,10 @@ body {
   }
   
   .project-image-left {
-    grid-column: 1;
-    grid-row: 2;
-    min-height: 260px; /* Gives the box some height on mobile */
-    margin-top: 0;
-  }
+  object-fit: cover;
+  width: 100%;
+  border-radius: 18px;
+}
   
   .project-text-wrapper {
     grid-column: 1;
