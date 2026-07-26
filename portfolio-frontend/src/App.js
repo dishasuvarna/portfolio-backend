@@ -129,49 +129,55 @@ function App() {
 
       <SkillsSection />
 
-      <section id="projects" style={{ padding: '80px 20px', maxWidth: '1100px', margin: 'auto' }}>
-        <h2 style={exactHeadingStyle}>My Projects!</h2>
-        
-        <div className="project-card-custom" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '50px' }}>
-          <div style={{ flex: 1, height: '260px', background: '#e2e8f0', borderRadius: '18px' }}></div>
+       <section id="projects" className="projects-section">
+  {/* Assuming exactHeadingStyle is defined in your JS. If you want this in CSS too, let me know! */}
+  <h2 style={exactHeadingStyle}>My Projects!</h2>
+  
+  <div className="project-card-custom">
+    {/* Title (Right Side, Top) */}
+    <div className="project-title-wrapper">
+      <h3 className="project-custom-title">
+        Smart Emergency QR System
+      </h3>
+    </div>
 
-          <div style={{ flex: 1 }}>
-            <h3 style={{ marginBottom: '18px' }}>
-              Smart Emergency QR System
-            </h3>
+    {/* Left Card - Stretches to match ONLY the text height (Row 2) */}
+    <div className="project-image-left"></div>
 
-            <p style={{ marginBottom: '16px' }}>
-              <strong>Problem: </strong> 
-              Emergency responders often cannot access a patient's vital medical history when they are unconscious. This system bridges that gap by using a QR scan to provide instant, secure access to essential health information during critical situations.
-            </p>
+    {/* Text Content (Right Side, Middle) */}
+    <div className="project-text-wrapper">
+      <p className="project-problem-desc">
+        <strong>Problem: </strong> 
+        Emergency responders often can't access a patient's vital medical history when they're unconscious, and doctors lack a fast way to digitize and organize a patient's past records. This system solves both: a QR scan (with a backup unique patient code as an alternative access method) gives responders instant, secure access to critical health data during emergencies, while on the doctor's side, medical documents can be uploaded and automatically processed using OCR (PyTesseract) and summarized with a locally integrated AI model (Ollama) — building a structured, searchable medical history over time. When a QR scan happens, an SMS alert is also sent via Twilio to the patient's emergency contacts.
+      </p>
 
-            <p style={{ marginBottom: '14px' }}>
-              <strong>Tech:</strong> Django, Django REST Framework, MySQL, HTML, CSS, JavaScript
-            </p>
+      <p className="project-tech-desc">
+        <strong>Tech:</strong> Django, Django REST Framework, MySQL, HTML, CSS, JavaScript, Ollama (AI summarization), PyTesseract (OCR), Twilio (SMS alerts)
+      </p>
+    </div>
 
-            <div style={{ display: 'flex', gap: '12px', marginTop: '22px' }}>
-              <a 
-                href="https://github.com/dishasuvarna/django-myproject" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="btn"
-              >
-                GitHub
-              </a>
+    {/* Buttons (Right Side, Bottom) */}
+    <div className="project-button-group">
+      <a 
+        href="https://github.com/dishasuvarna/django-myproject" 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        className="btn"
+      >
+        GitHub
+      </a>
 
-              <a 
-                href="https://YOUR_LIVE_SITE_URL" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="btn"
-              >
-                Live Demo
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      <a 
+        href="https://YOUR_LIVE_SITE_URL" 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        className="btn"
+      >
+        Live Demo
+      </a>
+    </div>
+  </div>
+</section>
       <section id="contact" style={{ padding: '80px 20px', maxWidth: '1000px', margin: 'auto' }}>
         <div className="contact-heading" style={{ textAlign: 'center' }}>
           <h2 style={exactHeadingStyle}>Contact Me!</h2>
