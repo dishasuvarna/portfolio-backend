@@ -503,6 +503,75 @@ body {
   --image-bg: #0a0a0f;
 }
 
+.demo-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.demo-back-btn {
+  background: none;
+  border: none;
+  color: var(--accent, #6366f1);
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 30px;
+  padding: 0;
+}
+
+.demo-page-header h1 {
+  color: var(--text, #f5f5f7);
+  font-size: 32px;
+  margin: 0 0 10px;
+}
+
+.demo-page-subtitle {
+  color: var(--text-secondary, #9797a6);
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+.demo-page-image {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.demo-page-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.demo-page-section {
+  margin-bottom: 32px;
+}
+
+.demo-page-section h3 {
+  color: var(--text, #f5f5f7);
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.demo-page-section p,
+.demo-page-section li {
+  color: var(--text-secondary, #c7c7d1);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.demo-page-section ul,
+.demo-page-section ol {
+  padding-left: 22px;
+}
+
+.demo-page-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
 /* ---------------- CONTACT SECTION ---------------- */
 .contact-grid {
   display: flex;

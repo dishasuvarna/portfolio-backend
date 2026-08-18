@@ -47,7 +47,14 @@ const projects = [
     ],
     tags: ["Django", "DRF", "MySQL", "Ollama", "PyTesseract", "Twilio"],
     github: "https://github.com/dishasuvarna/django-myproject",
-    demo: "https://YOUR_LIVE_SITE_URL",
+    demoPage: true,
+howItWorks: [
+  "Patient registers and receives a unique QR code, plus a backup access code",
+  "In an emergency, a responder scans the QR (or enters the backup code)",
+  "The system instantly displays blood type, allergies, conditions, and emergency contacts",
+  "An SMS alert is sent via Twilio to the patient's emergency contacts the moment the scan happens",
+  "Separately, doctors upload medical documents which are OCR-processed (PyTesseract) and summarized by a local AI model (Ollama), building the patient's structured history over time",
+],
   },
   
   {
@@ -67,10 +74,64 @@ const projects = [
 },
 ];
 
+const ProjectDemoPage = ({ project, onBack }) => (
+  <div className="demo-page">
+    <button className="demo-back-btn" onClick={onBack}>← Back to portfolio</button>
+
+    <div className="demo-page-header">
+      <h1>{project.title}</h1>
+      <p className="demo-page-subtitle">{project.shortDesc}</p>
+    </div>
+
+    <img src={project.image} alt={project.title} className="demo-page-image" />
+
+    <div className="demo-page-tags">
+      {project.tags.map((tag, i) => (
+        <span className="tag" key={i}>{tag}</span>
+      ))}
+    </div>
+
+    <section className="demo-page-section">
+      <h3>Overview</h3>
+      <p>{project.fullDesc}</p>
+    </section>
+
+    {project.keyFeatures && (
+      <section className="demo-page-section">
+        <h3>Key Features</h3>
+        <ul>
+          {project.keyFeatures.map((f, i) => <li key={i}>{f}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {project.howItWorks && (
+      <section className="demo-page-section">
+        <h3>How It Works</h3>
+        <ol>
+          {project.howItWorks.map((step, i) => <li key={i}>{step}</li>)}
+        </ol>
+      </section>
+    )}
+
+    <div className="demo-page-buttons">
+      <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
+        View Code
+      </a>
+      {project.demo && (
+        <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn-filled">
+          Visit Live Site
+        </a>
+      )}
+    </div>
+  </div>
+);
+
 function App() {
   const [theme, setTheme] = useState('light');
   const [activeProject, setActiveProject] = useState(null);
   const [lightboxImage, setLightboxImage] = useState(null);
+  const [demoPageProject, setDemoPageProject] = useState(null);
 
   // Syncing theme toggle cleanly with HTML data attributes
   useEffect(() => {
@@ -80,6 +141,9 @@ function App() {
   const toggleTheme = () => {
     setTheme(theme === 'light' ? 'dark' : 'light');
   };
+  if (demoPageProject) {
+  return <ProjectDemoPage project={demoPageProject} onBack={() => setDemoPageProject(null)} />;
+}
 
   return (
     <div className="container">
@@ -196,9 +260,15 @@ function App() {
             <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
               Code
             </a>
+            {project.demoPage ? (
+  <button className="btn-outline" onClick={() => setDemoPageProject(project)}>
+    Demo
+  </button>
+) : (
             <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn-outline">
               Demo
             </a>
+    )}
           </div>
         </div>
       </div>
@@ -240,9 +310,15 @@ function App() {
         <a href={activeProject.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
           View Code
         </a>
+        {activeProject.demoPage ? (
+  <button className="btn-filled" onClick={() => { setActiveProject(null); setDemoPageProject(activeProject); }}>
+    Live Demo
+  </button>
+) : (
         <a href={activeProject.demo} target="_blank" rel="noopener noreferrer" className="btn-filled">
           Live Demo
         </a>
+        )}
       </div>
     </div>
 
