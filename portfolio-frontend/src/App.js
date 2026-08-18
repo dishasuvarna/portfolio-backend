@@ -1,3 +1,8 @@
+// import screenshot2 from './assets/screenshots/scan-result.png';
+// import screenshot3 from './assets/screenshots/emergency-alert.png';
+// import screenshot4 from './assets/screenshots/doctor-dashboard.png';
+// import screenshot5 from './assets/screenshots/report-summary.png';
+// import screenshot6 from './assets/screenshots/add-prescription.png';
 import project1Image from './assets/project-2-cover.jpeg';
 import project2Image from './assets/project-3-cover.jpeg';
 import React, { useState, useEffect } from 'react';
@@ -35,27 +40,81 @@ const Project = ({ title, problem, tech, reverse }) => (
 
 const projects = [
   {
-    title: "Smart Emergency QR System",
-    image: project1Image,
-    shortDesc: "A dual-sided emergency medical access system using QR codes, AI, and OCR to give responders and doctors instant access to patient history.",
-    fullDesc: "Emergency responders often can't access a patient's vital medical history when they're unconscious, and doctors lack a fast way to digitize and organize a patient's past records. This system solves both: a QR scan (with a backup unique patient code as an alternative access method) gives responders instant, secure access to critical health data during emergencies, while on the doctor's side, medical documents can be uploaded and automatically processed using OCR (PyTesseract) and summarized with a locally integrated AI model (Ollama) — building a structured, searchable medical history over time. When a QR scan happens, an SMS alert is also sent via Twilio to the patient's emergency contacts.",
-    keyFeatures: [
-      "QR + backup code access — dual method for reaching a patient's emergency page",
-      "OCR document processing — PyTesseract extracts text from uploaded medical records",
-      "AI summarization — Ollama generates structured summaries from extracted records",
-      "SMS alerts — Twilio notifies emergency contacts the moment a QR is scanned",
-    ],
-    tags: ["Django", "DRF", "MySQL", "Ollama", "PyTesseract", "Twilio"],
-    github: "https://github.com/dishasuvarna/django-myproject",
-    demoPage: true,
-howItWorks: [
-  "Patient registers and receives a unique QR code, plus a backup access code",
-  "In an emergency, a responder scans the QR (or enters the backup code)",
-  "The system instantly displays blood type, allergies, conditions, and emergency contacts",
-  "An SMS alert is sent via Twilio to the patient's emergency contacts the moment the scan happens",
-  "Separately, doctors upload medical documents which are OCR-processed (PyTesseract) and summarized by a local AI model (Ollama), building the patient's structured history over time",
-],
-  },
+  title: "VitalScan – Smart Emergency Medical Access System",
+  image: project1Image,
+  shortDesc: "Fast, secure access to critical medical information via QR-code emergency profiles and AI-assisted doctor tooling.",
+  fullDesc: "In real emergencies, critical time is often lost because responders don't know a patient's blood group, allergies, or emergency contact, and medical history isn't accessible without the patient being conscious. VitalScan solves this with a single QR scan, automated document understanding, and one-tap emergency notifications — giving responders instant access to critical health data while helping doctors review patient history faster through OCR text extraction and locally-hosted AI summarization, without ever replacing clinical judgment.",
+  tags: ["Django", "DRF", "MySQL", "Ollama", "Tesseract OCR", "Twilio", "AES-256"],
+  github: "https://github.com/dishasuvarna/django-myproject",
+  demo: "https://YOUR_LIVE_SITE_URL",
+  demoPage: true,
+
+  featureGroups: [
+    {
+      heading: "For Emergency Responders",
+      items: [
+        "Instant QR-based access — no login required",
+        "One-tap SMS alert with live Google Maps location link",
+        "Voice-to-text incident note via the Web Speech API",
+        "Backup emergency code with OTP verification",
+      ],
+    },
+    {
+      heading: "For Doctors",
+      items: [
+        "Secure patient search and record dashboard",
+        "Prescription management with auto-expiry tracking",
+        "OCR text extraction from PDFs and images (PyMuPDF + Tesseract)",
+        "AI-generated report summaries via a locally-hosted LLM (Ollama)",
+        "Full audit log of every record change, per doctor",
+      ],
+    },
+    {
+      heading: "Security & Privacy",
+      items: [
+        "AES-256 encryption for all stored medical text",
+        "PII auto-redaction in debug/error logs",
+        "Local-first AI — medical text never leaves the server",
+        "Role-based access separating doctor and patient permissions",
+      ],
+    },
+  ],
+
+  howItWorks: [
+    "A responder finds the patient's QR code and scans it — no app or login needed",
+    "The page loads showing blood group, allergies, and emergency contact",
+    "The responder's location is requested via a clear, time-limited permission flow",
+    "The responder can add a short voice or text note describing the situation",
+    "Tapping \"Send Emergency Alert\" sends an SMS with the patient's info, location, and note to both the patient and their emergency contact",
+  ],
+
+  techStack: [
+    { label: "Backend", value: "Django, Django REST Framework" },
+    { label: "Database", value: "MySQL" },
+    { label: "AI / LLM", value: "Ollama (local inference, no external API)" },
+    { label: "OCR", value: "PyMuPDF (PDF), Tesseract + OpenCV (images)" },
+    { label: "SMS", value: "Twilio (OTP + emergency alerts)" },
+    { label: "Geolocation", value: "Browser Geolocation API + OpenStreetMap reverse geocoding" },
+    { label: "Deployment", value: "Railway" },
+  ],
+
+  designDecisions: [
+    "AI summaries are doctor-only — patients never see them, preventing self-diagnosis without professional consultation",
+    "AI summaries are always shown next to the original document, labeled as AI-generated and requiring verification",
+    "The AI prompt is constrained to only summarize stated text — no inferred diagnoses or invented treatment advice",
+    "A labeled Findings/Treatment/Advice summary format was tested and deliberately reverted to plain-paragraph summaries, after noticing labeled fields made the AI sound like it was issuing clinical directives",
+    "SMS sending can be toggled off per environment, protecting a limited free-tier Twilio account from being drained by public, unauthenticated scans",
+    "Medical records use soft-delete rather than hard deletion, reflecting real clinical and compliance expectations",
+  ],
+
+  // screenshots: [
+  //   { src: screenshot2, caption: "QR scan result — emergency info view" },
+  //   { src: screenshot3, caption: "Emergency alert flow with live location" },
+  //   { src: screenshot4, caption: "Doctor dashboard — patient search" },
+  //   { src: screenshot5, caption: "Report upload with AI-generated summary" },
+  //   { src: screenshot6, caption: "Add prescription form with expiry field" },
+  // ],
+},
   
   {
   title: "CampusPrint",
@@ -92,16 +151,23 @@ const ProjectDemoPage = ({ project, onBack }) => (
     </div>
 
     <section className="demo-page-section">
-      <h3>Overview</h3>
+      <h3>The Problem</h3>
       <p>{project.fullDesc}</p>
     </section>
 
-    {project.keyFeatures && (
+    {project.featureGroups && (
       <section className="demo-page-section">
         <h3>Key Features</h3>
-        <ul>
-          {project.keyFeatures.map((f, i) => <li key={i}>{f}</li>)}
-        </ul>
+        <div className="feature-groups-grid">
+          {project.featureGroups.map((group, i) => (
+            <div className="feature-group" key={i}>
+              <h4>{group.heading}</h4>
+              <ul>
+                {group.items.map((item, j) => <li key={j}>{item}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
     )}
 
@@ -111,6 +177,43 @@ const ProjectDemoPage = ({ project, onBack }) => (
         <ol>
           {project.howItWorks.map((step, i) => <li key={i}>{step}</li>)}
         </ol>
+      </section>
+    )}
+
+    {project.techStack && (
+      <section className="demo-page-section">
+        <h3>Tech Stack</h3>
+        <div className="tech-stack-list">
+          {project.techStack.map((row, i) => (
+            <div className="tech-stack-row" key={i}>
+              <span className="tech-stack-label">{row.label}</span>
+              <span className="tech-stack-value">{row.value}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {project.designDecisions && (
+      <section className="demo-page-section">
+        <h3>Design Decisions</h3>
+        <ul>
+          {project.designDecisions.map((d, i) => <li key={i}>{d}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {project.screenshots && project.screenshots.length > 0 && (
+      <section className="demo-page-section">
+        <h3>Screenshots</h3>
+        <div className="screenshot-gallery">
+          {project.screenshots.map((shot, i) => (
+            <figure className="screenshot-item" key={i}>
+              <img src={shot.src} alt={shot.caption} />
+              <figcaption>{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
     )}
 
