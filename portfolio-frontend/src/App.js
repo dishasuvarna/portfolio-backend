@@ -113,11 +113,11 @@ const projects = [
   { src: screenshot2, caption: "Emergency alert flow" },
   { src: screenshot3, caption: "Live location" },
   { src: screenshot4, caption: "Doctor dashboard — patient search" },
+  { src: screenshot8, caption: "Add prescription form with expiry field" },
   { src: screenshot5, caption: "Report upload with AI-generated summary" },
   { src: screenshot6, caption: "Extracted text before summarization" },
   { src: screenshot7, caption: "Final AI summary displayed on report card" },
-  { src: screenshot8, caption: "Add prescription form with expiry field" },
-   ],
+],
 },
 
 
