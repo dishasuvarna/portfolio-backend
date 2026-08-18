@@ -1,8 +1,10 @@
-// import screenshot2 from './assets/screenshots/scan-result.png';
-// import screenshot3 from './assets/screenshots/emergency-alert.png';
-// import screenshot4 from './assets/screenshots/doctor-dashboard.png';
-// import screenshot5 from './assets/screenshots/report-summary.png';
-// import screenshot6 from './assets/screenshots/add-prescription.png';
+import screenshot2 from './assets/screenshots/emergency-alert.jpeg';
+import screenshot3 from './assets/screenshots/live.jpeg';
+import screenshot4 from './assets/screenshots/doctor-dashboard.jpeg';
+import screenshot5 from './assets/screenshots/report-summary1.jpeg';
+import screenshot6 from './assets/screenshots/report-summary2.jpeg';
+import screenshot7 from './assets/screenshots/report-summary3.jpeg';
+import screenshot8 from './assets/screenshots/add-prescription.jpeg';
 import project1Image from './assets/project-2-cover.jpeg';
 import project2Image from './assets/project-3-cover.jpeg';
 import React, { useState, useEffect } from 'react';
@@ -107,15 +109,18 @@ const projects = [
     "Medical records use soft-delete rather than hard deletion, reflecting real clinical and compliance expectations",
   ],
 
-  // screenshots: [
-  //   { src: screenshot2, caption: "QR scan result — emergency info view" },
-  //   { src: screenshot3, caption: "Emergency alert flow with live location" },
-  //   { src: screenshot4, caption: "Doctor dashboard — patient search" },
-  //   { src: screenshot5, caption: "Report upload with AI-generated summary" },
-  //   { src: screenshot6, caption: "Add prescription form with expiry field" },
-  // ],
+  screenshots: [
+  { src: screenshot2, caption: "Emergency alert flow" },
+  { src: screenshot3, caption: "Live location" },
+  { src: screenshot4, caption: "Doctor dashboard — patient search" },
+  { src: screenshot5, caption: "Report upload with AI-generated summary" },
+  { src: screenshot6, caption: "Extracted text before summarization" },
+  { src: screenshot7, caption: "Final AI summary displayed on report card" },
+  { src: screenshot8, caption: "Add prescription form with expiry field" },
+   ],
 },
-  
+
+
   {
   title: "CampusPrint",
   image: project2Image,
