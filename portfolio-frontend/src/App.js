@@ -214,9 +214,11 @@ const ProjectDemoPage = ({ project, onBack }) => (
         <div className="screenshot-gallery">
           {project.screenshots.map((shot, i) => (
             <figure className="screenshot-item" key={i}>
-              <img src={shot.src} alt={shot.caption} />
-              <figcaption>{shot.caption}</figcaption>
-            </figure>
+  <div className="screenshot-item-frame">
+    <img src={shot.src} alt={shot.caption} />
+  </div>
+  <figcaption>{shot.caption}</figcaption>
+</figure>
           ))}
         </div>
       </section>
