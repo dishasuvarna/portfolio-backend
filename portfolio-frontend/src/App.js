@@ -1,3 +1,5 @@
+import project1Image from './assets/project-2-cover.jpeg';
+import project2Image from './assets/project-3-cover.jpeg';
 import React, { useState, useEffect } from 'react';
 import './App.css';
 import { FaLinkedinIn, FaGithub, FaCode, FaEnvelope } from 'react-icons/fa';
@@ -31,8 +33,44 @@ const Project = ({ title, problem, tech, reverse }) => (
   </div>
 );
 
+const projects = [
+  {
+    title: "Smart Emergency QR System",
+    image: project1Image,
+    shortDesc: "A dual-sided emergency medical access system using QR codes, AI, and OCR to give responders and doctors instant access to patient history.",
+    fullDesc: "Emergency responders often can't access a patient's vital medical history when they're unconscious, and doctors lack a fast way to digitize and organize a patient's past records. This system solves both: a QR scan (with a backup unique patient code as an alternative access method) gives responders instant, secure access to critical health data during emergencies, while on the doctor's side, medical documents can be uploaded and automatically processed using OCR (PyTesseract) and summarized with a locally integrated AI model (Ollama) — building a structured, searchable medical history over time. When a QR scan happens, an SMS alert is also sent via Twilio to the patient's emergency contacts.",
+    keyFeatures: [
+      "QR + backup code access — dual method for reaching a patient's emergency page",
+      "OCR document processing — PyTesseract extracts text from uploaded medical records",
+      "AI summarization — Ollama generates structured summaries from extracted records",
+      "SMS alerts — Twilio notifies emergency contacts the moment a QR is scanned",
+    ],
+    tags: ["Django", "DRF", "MySQL", "Ollama", "PyTesseract", "Twilio"],
+    github: "https://github.com/dishasuvarna/django-myproject",
+    demo: "https://YOUR_LIVE_SITE_URL",
+  },
+  
+  {
+  title: "CampusPrint",
+  image: project2Image,
+  shortDesc: "A campus print-shop ordering platform where students upload documents or order verified lecturer handouts, pay online, and collect prints using a pickup PIN.",
+  fullDesc: "College print shops rely on manual queues and in-person handling of both personal documents and lecturer handouts, making it slow and error-prone for students and professors alike. CampusPrint solves this end-to-end: students can upload their own PDFs or browse shop-verified lecturer handouts by course or lecturer, choose copies, color mode, and single- or double-sided printing, then pay securely online via Razorpay before receiving a pickup PIN and email once their order is ready. Professors submit and edit handouts directly through a dedicated login until the shop verifies and activates them, after which submissions lock to prevent pricing or content changes mid-order. The shop manages everything from a single dashboard — orders are automatically batched by handout title, large batches split into manageable print runs, and print-ready PDFs are generated on demand, stamped with the order number and pickup PIN, without ever being stored locally.",
+  keyFeatures: [
+    "Dual upload flow — students order personal PDF uploads or shop-verified lecturer handouts",
+    "Server-verified payments — Razorpay checkout confirmed via signature-verified webhooks, with a reconciliation job as backup",
+    "Automated fulfillment — handout orders auto-batch by title, large batches split into manageable print runs",
+    "Background processing — Celery and Redis handle PDF validation, payment reconciliation, storage cleanup, and notifications",
+  ],
+  tags: ["Django", "Celery", "PostgreSQL", "Razorpay", "Redis", "Supabase"],
+  github: "https://github.com/dishasuvarna/campusprint",
+  demo: "https://smart-print-queue.onrender.com",
+},
+];
+
 function App() {
   const [theme, setTheme] = useState('light');
+  const [activeProject, setActiveProject] = useState(null);
+  const [lightboxImage, setLightboxImage] = useState(null);
 
   // Syncing theme toggle cleanly with HTML data attributes
   useEffect(() => {
@@ -130,58 +168,92 @@ function App() {
       <SkillsSection />
 
        <section id="projects" className="projects-section">
-  {/* Assuming exactHeadingStyle is defined in your JS. If you want this in CSS too, let me know! */}
   <h2 style={exactHeadingStyle}>My Projects!</h2>
-  
-  <div className="project-card-custom">
-    {/* Title (Right Side, Top) */}
-    <div className="project-title-wrapper">
-      <h3 className="project-custom-title">
-        Smart Emergency QR System
-      </h3>
-    </div>
 
-    {/* Left Card - Stretches to match ONLY the text height (Row 2) */}
-    {/* <div className="project-image-left"></div> */}
-<img 
-  src={require('./assets/qr-project-collage.jpeg')} 
-  alt="Smart Emergency QR System - patient QR scan and doctor dashboard with AI-summarized medical history"
-  className="project-image-left"
-/>
+  <div className="projects-grid">
+    {projects.map((project, index) => (
+      <div className="project-card" key={index}>
+        <img src={project.image} alt={project.title} className="project-card-image" />
 
-    {/* Text Content (Right Side, Middle) */}
-    <div className="project-text-wrapper">
-      <p className="project-problem-desc">
-        <strong>Problem: </strong> 
-        Emergency responders often can't access a patient's vital medical history when they're unconscious, and doctors lack a fast way to digitize and organize a patient's past records. This system solves both: a QR scan (with a backup unique patient code as an alternative access method) gives responders instant, secure access to critical health data during emergencies, while on the doctor's side, medical documents can be uploaded and automatically processed using OCR (PyTesseract) and summarized with a locally integrated AI model (Ollama) — building a structured, searchable medical history over time. When a QR scan happens, an SMS alert is also sent via Twilio to the patient's emergency contacts.
-      </p>
+        <div className="project-card-body">
+          <h3 className="project-card-title">{project.title}</h3>
+          <p className="project-card-desc">{project.shortDesc}</p>
 
-      <p className="project-tech-desc">
-        <strong>Tech:</strong> Django, Django REST Framework, MySQL, HTML, CSS, JavaScript, Ollama (AI summarization), PyTesseract (OCR), Twilio (SMS alerts)
-      </p>
-    </div>
+          <button className="read-more-link" onClick={() => setActiveProject(project)}>
+            Read More
+          </button>
 
-    {/* Buttons (Right Side, Bottom) */}
-    <div className="project-button-group">
-      <a 
-        href="https://github.com/dishasuvarna/django-myproject" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        className="btn"
-      >
-        GitHub
-      </a>
+          <div className="project-tags">
+            {project.tags.slice(0, 3).map((tag, i) => (
+              <span className="tag" key={i}>{tag}</span>
+            ))}
+            {project.tags.length > 3 && (
+              <span className="tag tag-more">+{project.tags.length - 3}</span>
+            )}
+          </div>
 
-      <a 
-        href="https://YOUR_LIVE_SITE_URL" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        className="btn"
-      >
-        Live Demo
-      </a>
-    </div>
+          <div className="project-card-buttons">
+            <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
+              Code
+            </a>
+            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn-outline">
+              Demo
+            </a>
+          </div>
+        </div>
+      </div>
+    ))}
   </div>
+
+  {activeProject && (
+  <div className="modal-overlay" onClick={() => setActiveProject(null)}>
+    <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-header">
+        <h2>{activeProject.title}</h2>
+        <button className="modal-close" onClick={() => setActiveProject(null)}>×</button>
+      </div>
+
+      <div
+        className="modal-image-wrapper"
+        onClick={() => setLightboxImage(activeProject.image)}
+      >
+        <img src={activeProject.image} alt={activeProject.title} className="modal-image" />
+        <div className="image-expand-overlay">
+          <span className="expand-icon">⤢</span>
+        </div>
+      </div>
+
+      <p className="modal-desc">{activeProject.fullDesc}</p>
+
+      {activeProject.keyFeatures && (
+        <>
+          <h4 className="modal-subheading">Key Features</h4>
+          <ul className="modal-features">
+            {activeProject.keyFeatures.map((f, i) => (
+              <li key={i}>{f}</li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      <div className="modal-buttons">
+        <a href={activeProject.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
+          View Code
+        </a>
+        <a href={activeProject.demo} target="_blank" rel="noopener noreferrer" className="btn-filled">
+          Live Demo
+        </a>
+      </div>
+    </div>
+
+    {lightboxImage && (
+      <div className="lightbox-overlay" onClick={() => setLightboxImage(null)}>
+        <img src={lightboxImage} alt="Full view" className="lightbox-image" />
+        <button className="lightbox-close" onClick={() => setLightboxImage(null)}>×</button>
+      </div>
+    )}
+  </div>
+)}
 </section>
       <section id="contact" style={{ padding: '80px 20px', maxWidth: '1000px', margin: 'auto' }}>
         <div className="contact-heading" style={{ textAlign: 'center' }}>
