@@ -25,6 +25,7 @@ const exactHeadingStyle = {
   lineHeight: '1.2'
 };
 
+
 const Project = ({ title, problem, tech, reverse }) => (
   <div className={`project-card ${reverse ? 'reverse' : ''}`} style={{ display: 'flex', gap: '40px', alignItems: 'center', marginBottom: '80px' }}>
     <div className="img-placeholder" style={{ flex: 1, height: '300px', background: '#e2e8f0', borderRadius: '20px' }}></div>
@@ -38,6 +39,46 @@ const Project = ({ title, problem, tech, reverse }) => (
       </div>
     </div>
   </div>
+);
+
+const ArchitectureDiagram = () => (
+  <svg viewBox="0 0 800 340" style={{ width: '100%', height: 'auto' }}>
+    <defs>
+      <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 Z" fill="var(--accent, #6366f1)" />
+      </marker>
+    </defs>
+
+    {/* Client box */}
+    <rect x="300" y="20" width="200" height="50" rx="10" fill="var(--card-bg, #fff)" stroke="var(--border-color, #e2e2ea)" />
+    <text x="400" y="50" textAnchor="middle" fill="var(--text, #1a1a2e)" fontSize="14" fontWeight="600">Browser / Client</text>
+
+    <line x1="400" y1="70" x2="400" y2="105" stroke="var(--accent, #6366f1)" strokeWidth="2" markerEnd="url(#arrowhead)" />
+
+    {/* Django box */}
+    <rect x="280" y="110" width="240" height="55" rx="10" fill="var(--card-bg, #fff)" stroke="var(--accent, #6366f1)" strokeWidth="1.5" />
+    <text x="400" y="133" textAnchor="middle" fill="var(--text, #1a1a2e)" fontSize="14" fontWeight="600">Django + DRF</text>
+    <text x="400" y="150" textAnchor="middle" fill="var(--text-secondary, #52525f)" fontSize="11">Core application logic</text>
+
+    {/* Connectors down to 4 services */}
+    {[110, 300, 490, 680].map((x, i) => (
+      <line key={i} x1="400" y1="165" x2={x + 85} y2="215" stroke="var(--border-color, #cfcfd8)" strokeWidth="1.5" markerEnd="url(#arrowhead)" />
+    ))}
+
+    {/* Service boxes */}
+    {[
+      { x: 20, label: "MySQL", sub: "Data storage" },
+      { x: 210, label: "Ollama", sub: "Local AI summarization" },
+      { x: 400, label: "Twilio", sub: "OTP + SMS alerts" },
+      { x: 590, label: "OpenStreetMap", sub: "Reverse geocoding" },
+    ].map((s, i) => (
+      <g key={i}>
+        <rect x={s.x} y="220" width="170" height="65" rx="10" fill="var(--card-bg, #fff)" stroke="var(--border-color, #e2e2ea)" />
+        <text x={s.x + 85} y="248" textAnchor="middle" fill="var(--text, #1a1a2e)" fontSize="13" fontWeight="600">{s.label}</text>
+        <text x={s.x + 85} y="266" textAnchor="middle" fill="var(--text-secondary, #52525f)" fontSize="10.5">{s.sub}</text>
+      </g>
+    ))}
+  </svg>
 );
 
 const projects = [
@@ -100,6 +141,8 @@ const projects = [
     { label: "Deployment", value: "Railway" },
   ],
 
+
+
   designDecisions: [
     "AI summaries are doctor-only — patients never see them, preventing self-diagnosis without professional consultation",
     "AI summaries are always shown next to the original document, labeled as AI-generated and requiring verification",
@@ -155,10 +198,15 @@ const ProjectDemoPage = ({ project, onBack }) => (
       ))}
     </div>
 
-    <section className="demo-page-section">
+    {/* <section className="demo-page-section">
       <h3>The Problem</h3>
       <p>{project.fullDesc}</p>
-    </section>
+    </section> */}
+
+    <section className="demo-page-section">
+  <h3>Architecture</h3>
+  <ArchitectureDiagram />
+</section>
 
     {project.featureGroups && (
       <section className="demo-page-section">
