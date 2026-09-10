@@ -1,3 +1,14 @@
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+
 :root, [data-theme='light'] {
   --bg: #ffffff;
   --text: #1a1a1a;
@@ -829,5 +840,142 @@ button.btn-filled {
   }
   .small-input, .message-input { 
     width: 100%; 
+  }
+}
+
+
+@media (max-width: 768px) {
+  /* Navbar */
+  nav {
+    padding: 16px 20px !important;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 14px;
+    font-size: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* About section */
+  .about-section h1.about-name {
+    font-size: 22px;
+  }
+
+  .about-text {
+    font-size: 14px;
+    padding: 0 12px;
+    line-height: 1.6;
+  }
+
+  .profile-circle {
+    width: 120px;
+    height: 120px;
+  }
+
+  /* Projects grid - stack to 1 column */
+  .projects-grid {
+    grid-template-columns: 1fr !important;
+    max-width: 100% !important;
+    padding: 0 8px;
+  }
+
+  .project-card-image {
+    height: 160px;
+  }
+
+  /* Modal */
+  .modal-content {
+    max-width: 92% !important;
+    padding: 20px !important;
+    max-height: 88vh;
+  }
+
+  .modal-header h2 {
+    font-size: 19px;
+  }
+
+  .modal-image-wrapper {
+    height: 150px;
+  }
+
+  /* Lightbox */
+  .lightbox-overlay {
+    padding: 16px;
+  }
+
+  .lightbox-close {
+    top: 12px;
+    right: 16px;
+    font-size: 28px;
+  }
+
+  /* Demo page */
+  .demo-page {
+    padding: 24px 16px 60px;
+  }
+
+  .demo-page-header h1 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .demo-page-image {
+    max-width: 100% !important;
+    height: 160px;
+  }
+
+  .feature-groups-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .screenshot-gallery {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+  }
+
+  .screenshot-item-frame {
+    height: 160px;
+  }
+
+  .tech-stack-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  /* Contact section */
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 30px;
+  }
+
+  .name-email-row {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .social-links-row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .demo-page-buttons,
+  .project-card-buttons,
+  .modal-buttons {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 420px) {
+  .projects-section h2,
+  .demo-page-header h1 {
+    font-size: 20px;
+  }
+
+  .screenshot-gallery {
+    grid-template-columns: 1fr 1fr;
   }
 }
