@@ -7,11 +7,12 @@ import screenshot7 from './assets/screenshots/report-summary3.jpeg';
 import screenshot8 from './assets/screenshots/add-prescription.jpeg';
 import project1Image from './assets/project-2-cover.jpeg';
 import project2Image from './assets/project-3-cover.jpeg';
-import React, { useState, useEffect } from 'react';
 import './App.css';
 import { FaLinkedinIn, FaGithub, FaCode, FaEnvelope } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import SkillsSection from './components/Skills'; // Here is the link to your new skills component
+
+import React, { useState, useEffect, useRef } from 'react';
 
 // Strict heading configuration to guarantee absolute 1.6rem sizing symmetry
 const exactHeadingStyle = {
@@ -280,6 +281,56 @@ const ProjectDemoPage = ({ project, onBack }) => (
   </div>
 );
 
+
+function IntroAnimation({ onComplete }) {
+  const [typedText, setTypedText] = useState('');
+  const [isExiting, setIsExiting] = useState(false);
+  const fullText = 'DISHA G';
+  const textRef = useRef(null);
+
+  useEffect(() => {
+    let i = 0;
+    const typeInterval = setInterval(() => {
+      i++;
+      setTypedText(fullText.slice(0, i));
+      if (i >= fullText.length) {
+        clearInterval(typeInterval);
+        setTimeout(() => setIsExiting(true), 800);
+      }
+    }, 130);
+    return () => clearInterval(typeInterval);
+  }, []);
+
+  useEffect(() => {
+    if (isExiting) {
+      const target = document.querySelector('.about-name');
+      if (target && textRef.current) {
+        const targetRect = target.getBoundingClientRect();
+        const sourceRect = textRef.current.getBoundingClientRect();
+
+        const scale = targetRect.height / sourceRect.height;
+        const translateX = (targetRect.left + targetRect.width / 2) - (sourceRect.left + sourceRect.width / 2);
+        const translateY = (targetRect.top + targetRect.height / 2) - (sourceRect.top + sourceRect.height / 2);
+
+        textRef.current.style.setProperty('--tx', `${translateX}px`);
+        textRef.current.style.setProperty('--ty', `${translateY}px`);
+        textRef.current.style.setProperty('--sc', scale);
+      }
+      const timer = setTimeout(onComplete, 750);
+      return () => clearTimeout(timer);
+    }
+  }, [isExiting, onComplete]);
+
+  return (
+    <div className={`intro-overlay ${isExiting ? 'intro-exiting' : ''}`}>
+      <h1 className="intro-text" ref={textRef}>
+        {typedText}
+        <span className="intro-cursor">|</span>
+      </h1>
+    </div>
+  );
+}
+
 function App() {
   const [theme, setTheme] = useState('light');
   const [activeProject, setActiveProject] = useState(null);
@@ -287,6 +338,11 @@ function App() {
   const [demoPageProject, setDemoPageProject] = useState(null);
   const [savedScrollY, setSavedScrollY] = useState(0);
   const [expandedTags, setExpandedTags] = useState({});
+  const [showIntro, setShowIntro] = useState(true);
+
+  useEffect(() => {
+    document.body.style.overflow = showIntro ? 'hidden' : '';
+  }, [showIntro]);
 
   const openDemoPage = (project) => {
   setSavedScrollY(window.scrollY);
@@ -319,6 +375,8 @@ function App() {
   }
 
   return (
+  <>
+    {showIntro && <IntroAnimation onComplete={() => setShowIntro(false)} />}
     <div className="container">
       <nav
         style={{
@@ -565,6 +623,7 @@ function App() {
         </div>
       </section>
     </div>
+  </>
   );
 }
 

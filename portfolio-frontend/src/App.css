@@ -95,6 +95,53 @@ body {
   transform: scale(1.05);
 }
 
+
+
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.7s ease;
+}
+
+.intro-text {
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 2px;
+  display: inline-flex;
+  align-items: center;
+  transform: translate(0, 0) scale(1);
+  transform-origin: center;
+  transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease;
+}
+
+.intro-cursor {
+  margin-left: 4px;
+  color: var(--accent);
+  animation: intro-blink 0.8s step-start infinite;
+}
+
+@keyframes intro-blink {
+  50% { opacity: 0; }
+}
+
+.intro-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-exiting .intro-text {
+  transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--sc, 0.4));
+  opacity: 0;
+}
+
 /* ---------------- ABOUT SECTION ---------------- */
 .about-section {
   text-align: center;
