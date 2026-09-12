@@ -289,15 +289,17 @@ function App() {
   const [expandedTags, setExpandedTags] = useState({});
 
   const openDemoPage = (project) => {
-    setSavedScrollY(window.scrollY);
-    setDemoPageProject(project);
-    window.scrollTo(0, 0);
-  };
+  setSavedScrollY(window.scrollY);
+  setDemoPageProject(project);
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+};
 
   const closeDemoPage = () => {
-    setDemoPageProject(null);
-    setTimeout(() => window.scrollTo(0, savedScrollY), 0);
-  };
+  setDemoPageProject(null);
+  setTimeout(() => {
+    window.scrollTo({ top: savedScrollY, left: 0, behavior: 'instant' });
+  }, 0);
+};
 
   const toggleTags = (index) => {
     setExpandedTags(prev => ({ ...prev, [index]: !prev[index] }));
