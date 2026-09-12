@@ -189,27 +189,52 @@ body {
 /* ---------------- SKILLS SECTION ---------------- */
 .skills-container {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: flex-start;
+  gap: 60px;
   margin-top: 10px;
+  flex-wrap: wrap;
 }
 
 .skills-left, .skills-right {
   text-align: left;
+  min-width: 220px;
 }
 
 .skills-left h3, .skills-right h3 {
-  margin-bottom: 28px;
+  margin-bottom: 20px;
   font-size: 1.2rem;
   font-weight: 600;
+  color: var(--text);
+}
+
+.skills-left > div, .skills-right > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .skills-left p, .skills-right p {
-  margin-bottom: 14px;
-  font-size: 1rem;
-  font-weight: 400;
+  margin: 0;
+  padding: 7px 16px;
+  border-radius: 20px;
+  background: var(--card, #f8f9fa);
+  border: 1px solid var(--border-color, #e2e2ea);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
 }
 
+@media (max-width: 700px) {
+  .skills-container {
+    gap: 32px;
+    justify-content: flex-start;
+  }
+  .skills-left, .skills-right {
+    min-width: 0;
+    width: 100%;
+  }
+}
 /* ---------------- PROJECT SECTION ---------------- */
 .projects-section {
   max-width: 1200px;
