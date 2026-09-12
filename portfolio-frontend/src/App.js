@@ -83,10 +83,10 @@ const ArchitectureDiagram = () => (
 
 const projects = [
   {
-  title: "VitalScan – Smart Emergency Medical Access System",
+  title: "ResQScan – Smart Emergency Medical Access System",
   image: project1Image,
   shortDesc: "Fast, secure access to critical medical information via QR-code emergency profiles and AI-assisted doctor tooling.",
-  fullDesc: "In real emergencies, critical time is often lost because responders don't know a patient's blood group, allergies, or emergency contact, and medical history isn't accessible without the patient being conscious. VitalScan solves this with a single QR scan, automated document understanding, and one-tap emergency notifications — giving responders instant access to critical health data while helping doctors review patient history faster through OCR text extraction and locally-hosted AI summarization, without ever replacing clinical judgment.",
+  fullDesc: "In real emergencies, critical time is often lost because responders don't know a patient's blood group, allergies, or emergency contact, and medical history isn't accessible without the patient being conscious. ResQScan solves this with a single QR scan, automated document understanding, and one-tap emergency notifications — giving responders instant access to critical health data while helping doctors review patient history faster through OCR text extraction and locally-hosted AI summarization, without ever replacing clinical judgment.",
   tags: ["Django", "DRF", "MySQL", "Ollama", "Tesseract OCR", "Twilio", "AES-256"],
   github: "https://github.com/dishasuvarna/django-myproject",
   demo: "https://YOUR_LIVE_SITE_URL",
@@ -165,10 +165,10 @@ const projects = [
 
 
   {
-  title: "CampusPrint",
+  title: "QueueDrop",
   image: project2Image,
   shortDesc: "A campus print-shop ordering platform where students upload documents or order verified lecturer handouts, pay online, and collect prints using a pickup PIN.",
-  fullDesc: "College print shops rely on manual queues and in-person handling of both personal documents and lecturer handouts, making it slow and error-prone for students and professors alike. CampusPrint solves this end-to-end: students can upload their own PDFs or browse shop-verified lecturer handouts by course or lecturer, choose copies, color mode, and single- or double-sided printing, then pay securely online via Razorpay before receiving a pickup PIN and email once their order is ready. Professors submit and edit handouts directly through a dedicated login until the shop verifies and activates them, after which submissions lock to prevent pricing or content changes mid-order. The shop manages everything from a single dashboard — orders are automatically batched by handout title, large batches split into manageable print runs, and print-ready PDFs are generated on demand, stamped with the order number and pickup PIN, without ever being stored locally.",
+  fullDesc: "College print shops rely on manual queues and in-person handling of both personal documents and lecturer handouts, making it slow and error-prone for students and professors alike. QueueDrop solves this end-to-end: students can upload their own PDFs or browse shop-verified lecturer handouts by course or lecturer, choose copies, color mode, and single- or double-sided printing, then pay securely online via Razorpay before receiving a pickup PIN and email once their order is ready. Professors submit and edit handouts directly through a dedicated login until the shop verifies and activates them, after which submissions lock to prevent pricing or content changes mid-order. The shop manages everything from a single dashboard — orders are automatically batched by handout title, large batches split into manageable print runs, and print-ready PDFs are generated on demand, stamped with the order number and pickup PIN, without ever being stored locally.",
   keyFeatures: [
     "Dual upload flow — students order personal PDF uploads or shop-verified lecturer handouts",
     "Server-verified payments — Razorpay checkout confirmed via signature-verified webhooks, with a reconciliation job as backup",
