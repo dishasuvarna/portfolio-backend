@@ -183,7 +183,7 @@ const projects = [
 
 const ProjectDemoPage = ({ project, onBack }) => (
   <div className="demo-page">
-    <button className="demo-back-btn" onClick={onBack}>← Back to portfolio</button>
+    <button className="demo-back-btn" onClick={onBack}>← Back</button>
 
     <div className="demo-page-header">
       <h1>{project.title}</h1>
@@ -273,15 +273,10 @@ const ProjectDemoPage = ({ project, onBack }) => (
     )}
 
     <div className="demo-page-buttons">
-      <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
-        View Code
-      </a>
-      {project.demo && (
-        <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn-filled">
-          Visit Live Site
-        </a>
-      )}
-    </div>
+  <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
+    View Code
+  </a>
+</div>
   </div>
 );
 
@@ -290,6 +285,23 @@ function App() {
   const [activeProject, setActiveProject] = useState(null);
   const [lightboxImage, setLightboxImage] = useState(null);
   const [demoPageProject, setDemoPageProject] = useState(null);
+  const [savedScrollY, setSavedScrollY] = useState(0);
+  const [expandedTags, setExpandedTags] = useState({});
+
+  const openDemoPage = (project) => {
+    setSavedScrollY(window.scrollY);
+    setDemoPageProject(project);
+    window.scrollTo(0, 0);
+  };
+
+  const closeDemoPage = () => {
+    setDemoPageProject(null);
+    setTimeout(() => window.scrollTo(0, savedScrollY), 0);
+  };
+
+  const toggleTags = (index) => {
+    setExpandedTags(prev => ({ ...prev, [index]: !prev[index] }));
+  };
 
   // Syncing theme toggle cleanly with HTML data attributes
   useEffect(() => {
@@ -299,9 +311,10 @@ function App() {
   const toggleTheme = () => {
     setTheme(theme === 'light' ? 'dark' : 'light');
   };
+
   if (demoPageProject) {
-  return <ProjectDemoPage project={demoPageProject} onBack={() => setDemoPageProject(null)} />;
-}
+    return <ProjectDemoPage project={demoPageProject} onBack={closeDemoPage} />;
+  }
 
   return (
     <div className="container">
@@ -328,7 +341,6 @@ function App() {
           <a href="#contact">Contact</a>
         </div>
 
-        {/* Dynamic Monochromatic Sun/Moon Toggle Icon Button */}
         <button 
           onClick={toggleTheme} 
           className="theme-toggle-btn"
@@ -347,7 +359,6 @@ function App() {
           }}
         >
           {theme === 'light' ? (
-            /* Pure Black Sun Icon for Light Background */
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="5"></circle>
               <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -360,7 +371,6 @@ function App() {
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
             </svg>
           ) : (
-            /* Pure White Moon Icon for Dark Background */
             <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
@@ -389,106 +399,113 @@ function App() {
 
       <SkillsSection />
 
-       <section id="projects" className="projects-section">
-  <h2 style={exactHeadingStyle}>My Projects!</h2>
+      <section id="projects" className="projects-section">
+        <h2 style={exactHeadingStyle}>My Projects!</h2>
 
-  <div className="projects-grid">
-    {projects.map((project, index) => (
-      <div className="project-card" key={index}>
-        <img src={project.image} alt={project.title} className="project-card-image" />
+        <div className="projects-grid">
+          {projects.map((project, index) => (
+            <div className="project-card" key={index}>
+              <img src={project.image} alt={project.title} className="project-card-image" />
 
-        <div className="project-card-body">
-          <h3 className="project-card-title">{project.title}</h3>
-          <p className="project-card-desc">{project.shortDesc}</p>
+              <div className="project-card-body">
+                <h3 className="project-card-title">{project.title}</h3>
+                <p className="project-card-desc">{project.shortDesc}</p>
 
-          <button className="read-more-link" onClick={() => setActiveProject(project)}>
-            Read More
-          </button>
+                <button className="read-more-link" onClick={() => setActiveProject(project)}>
+                  Read More
+                </button>
 
-          <div className="project-tags">
-            {project.tags.slice(0, 3).map((tag, i) => (
-              <span className="tag" key={i}>{tag}</span>
-            ))}
-            {project.tags.length > 3 && (
-              <span className="tag tag-more">+{project.tags.length - 3}</span>
+                <div className="project-tags">
+                  {(expandedTags[index] ? project.tags : project.tags.slice(0, 3)).map((tag, i) => (
+                    <span className="tag" key={i}>{tag}</span>
+                  ))}
+                  {project.tags.length > 3 && (
+                    <span
+                      className="tag tag-more"
+                      onClick={() => toggleTags(index)}
+                      style={{ cursor: 'pointer' }}
+                    >
+                      {expandedTags[index] ? 'Show less' : `+${project.tags.length - 3}`}
+                    </span>
+                  )}
+                </div>
+
+                <div className="project-card-buttons">
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                    Code
+                  </a>
+                  {project.demoPage ? (
+                    <button className="btn-outline" onClick={() => openDemoPage(project)}>
+                      Demo
+                    </button>
+                  ) : (
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                      Demo
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {activeProject && (
+          <div className="modal-overlay" onClick={() => setActiveProject(null)}>
+            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header">
+                <h2>{activeProject.title}</h2>
+                <button className="modal-close" onClick={() => setActiveProject(null)}>×</button>
+              </div>
+
+              <div
+                className="modal-image-wrapper"
+                onClick={() => setLightboxImage(activeProject.image)}
+              >
+                <img src={activeProject.image} alt={activeProject.title} className="modal-image" />
+                <div className="image-expand-overlay">
+                  <span className="expand-icon">⤢</span>
+                </div>
+              </div>
+
+              <p className="modal-desc">{activeProject.fullDesc}</p>
+
+              {activeProject.keyFeatures && (
+                <>
+                  <h4 className="modal-subheading">Key Features</h4>
+                  <ul className="modal-features">
+                    {activeProject.keyFeatures.map((f, i) => (
+                      <li key={i}>{f}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
+              <div className="modal-buttons">
+                <a href={activeProject.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                  View Code
+                </a>
+                {activeProject.demoPage ? (
+                  <button className="btn-filled" onClick={() => { setActiveProject(null); openDemoPage(activeProject); }}>
+                    Live Demo
+                  </button>
+                ) : (
+                  <a href={activeProject.demo} target="_blank" rel="noopener noreferrer" className="btn-filled">
+                    Live Demo
+                  </a>
+                )}
+              </div>
+            </div>
+
+            {lightboxImage && (
+              <div className="lightbox-overlay" onClick={() => setLightboxImage(null)}>
+                <img src={lightboxImage} alt="Full view" className="lightbox-image" />
+                <button className="lightbox-close" onClick={() => setLightboxImage(null)}>×</button>
+              </div>
             )}
           </div>
-
-          <div className="project-card-buttons">
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
-              Code
-            </a>
-            {project.demoPage ? (
-  <button className="btn-outline" onClick={() => setDemoPageProject(project)}>
-    Demo
-  </button>
-) : (
-            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn-outline">
-              Demo
-            </a>
-    )}
-          </div>
-        </div>
-      </div>
-    ))}
-  </div>
-
-  {activeProject && (
-  <div className="modal-overlay" onClick={() => setActiveProject(null)}>
-    <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-      <div className="modal-header">
-        <h2>{activeProject.title}</h2>
-        <button className="modal-close" onClick={() => setActiveProject(null)}>×</button>
-      </div>
-
-      <div
-        className="modal-image-wrapper"
-        onClick={() => setLightboxImage(activeProject.image)}
-      >
-        <img src={activeProject.image} alt={activeProject.title} className="modal-image" />
-        <div className="image-expand-overlay">
-          <span className="expand-icon">⤢</span>
-        </div>
-      </div>
-
-      <p className="modal-desc">{activeProject.fullDesc}</p>
-
-      {activeProject.keyFeatures && (
-        <>
-          <h4 className="modal-subheading">Key Features</h4>
-          <ul className="modal-features">
-            {activeProject.keyFeatures.map((f, i) => (
-              <li key={i}>{f}</li>
-            ))}
-          </ul>
-        </>
-      )}
-
-      <div className="modal-buttons">
-        <a href={activeProject.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
-          View Code
-        </a>
-        {activeProject.demoPage ? (
-  <button className="btn-filled" onClick={() => { setActiveProject(null); setDemoPageProject(activeProject); }}>
-    Live Demo
-  </button>
-) : (
-        <a href={activeProject.demo} target="_blank" rel="noopener noreferrer" className="btn-filled">
-          Live Demo
-        </a>
         )}
-      </div>
-    </div>
+      </section>
 
-    {lightboxImage && (
-      <div className="lightbox-overlay" onClick={() => setLightboxImage(null)}>
-        <img src={lightboxImage} alt="Full view" className="lightbox-image" />
-        <button className="lightbox-close" onClick={() => setLightboxImage(null)}>×</button>
-      </div>
-    )}
-  </div>
-)}
-</section>
       <section id="contact" style={{ padding: '80px 20px', maxWidth: '1000px', margin: 'auto' }}>
         <div className="contact-heading" style={{ textAlign: 'center' }}>
           <h2 style={exactHeadingStyle}>Contact Me!</h2>
@@ -496,7 +513,6 @@ function App() {
         </div>
         
         <div className="contact-grid">
-          {/* LEFT SIDE: Contact Form */}
           <form className="contact-form" action="https://formspree.io/f/xpqngbbp" method="POST">
             <div className="name-email-row">
               <div className="form-group">
@@ -519,7 +535,6 @@ function App() {
             </div>
           </form>
 
-          {/* RIGHT SIDE: Social Media Icons */}
           <div className="social-container">
             <h3>Social Media!</h3>
             <div className="social-links-row">

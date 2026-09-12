@@ -979,3 +979,9 @@ button.btn-filled {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+
+.tag-more {
+  color: var(--accent, #818cf8);
+  font-weight: 600;
+}
