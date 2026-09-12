@@ -316,8 +316,8 @@ function IntroAnimation({ onComplete }) {
         textRef.current.style.setProperty('--ty', `${translateY}px`);
         textRef.current.style.setProperty('--sc', scale);
       }
-      const timer = setTimeout(onComplete, 750);
-      return () => clearTimeout(timer);
+      const timer = setTimeout(onComplete, 950);
+return () => clearTimeout(timer);
     }
   }, [isExiting, onComplete]);
 

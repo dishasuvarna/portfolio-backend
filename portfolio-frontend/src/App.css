@@ -97,6 +97,9 @@ body {
 
 
 
+.intro-exiting .intro-cursor {
+  display: none;
+}
 
 .intro-overlay {
   position: fixed;
