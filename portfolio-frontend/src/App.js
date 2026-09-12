@@ -289,21 +289,21 @@ function IntroAnimation({ onComplete }) {
   const textRef = useRef(null);
 
   useEffect(() => {
-    let i = 0;
-    const typeInterval = setInterval(() => {
-      i++;
-      setTypedText(fullText.slice(0, i));
-      if (i >= fullText.length) {
-        clearInterval(typeInterval);
-        setTimeout(() => setIsExiting(true), 800);
-      }
-    }, 130);
-    return () => clearInterval(typeInterval);
-  }, []);
+  let i = 0;
+  const typeInterval = setInterval(() => {
+    i++;
+    setTypedText(fullText.slice(0, i));
+    if (i >= fullText.length) {
+      clearInterval(typeInterval);
+      setTimeout(() => setIsExiting(true), 1000);
+    }
+  }, 160);
+  return () => clearInterval(typeInterval);
+}, []);
 
   useEffect(() => {
     if (isExiting) {
-      const target = document.querySelector('.about-name');
+      const target = document.querySelector('.nav-logo');
       if (target && textRef.current) {
         const targetRect = target.getBoundingClientRect();
         const sourceRect = textRef.current.getBoundingClientRect();
@@ -390,9 +390,13 @@ function App() {
           background: 'var(--bg)'
         }}
       >
-        <span style={{ fontSize: '1.2rem', fontWeight: '700' }}>
-          DISHA G
-        </span>
+        <span
+  className="nav-logo"
+  onClick={() => setShowIntro(true)}
+  style={{ fontSize: '1.2rem', fontWeight: '700', cursor: 'pointer' }}
+>
+  DISHA G
+</span>
 
         <div className="nav-links">
           <a href="#about">About</a>
