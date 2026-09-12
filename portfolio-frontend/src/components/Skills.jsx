@@ -39,15 +39,10 @@ const techSkills = [
     isSvgComponent: true
   },
   {
-    name: "SQL",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="skill-icon">
-        <rect width="24" height="24" rx="5" fill="#00618A" />
-        <text x="50%" y="58%" dominantBaseline="middle" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="800" fontFamily="system-ui, -apple-system, sans-serif">SQL</text>
-      </svg>
-    ),
-    isSvgComponent: true
-  },
+  name: "MySQL",
+  icon: "https://unpkg.com/devicon@latest/icons/mysql/mysql-original.svg",
+  isSvgComponent: false
+},
   {
     name: "C++ (Data Structures & Algorithms)",
     icon: "https://unpkg.com/devicon@latest/icons/cplusplus/cplusplus-original.svg",
