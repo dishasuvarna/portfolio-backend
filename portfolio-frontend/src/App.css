@@ -40,7 +40,7 @@ body {
 #skills,
 #projects,
 #contact {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 72px;
 }
 /* ---------------- UNIFIED SECTION HEADINGS ---------------- */
 .section-title {
@@ -154,7 +154,7 @@ body {
 /* ---------------- ABOUT SECTION ---------------- */
 .about-section {
   text-align: center;
-  padding: 90px 20px 130px;
+  padding: 50px 20px 130px;
 }
 
 .profile-circle {
