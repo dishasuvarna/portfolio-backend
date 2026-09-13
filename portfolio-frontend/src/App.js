@@ -448,7 +448,7 @@ function App() {
         <h1 className="about-name">Disha G</h1>
 
         <a 
-          href="/DISHA_G.pdf" 
+          href="/DISHA_resume.pdf" 
           target="_blank" 
           rel="noopener noreferrer" 
           className="btn resume-btn"
