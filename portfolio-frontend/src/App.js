@@ -401,7 +401,7 @@ function App() {
 </span>
 
         <div className="nav-links">
-          <a href="#about">About</a>
+          <a href="#about" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>

@@ -942,20 +942,32 @@ button.btn-filled {
   }
 
   /* About section */
-  .about-section h1.about-name {
-    font-size: 22px;
-  }
+.about-section {
+  padding: 30px 20px 50px !important;
+}
 
-  .about-text {
-    font-size: 14px;
-    padding: 0 12px;
-    line-height: 1.6;
-  }
+.profile-circle {
+  width: 100px;
+  height: 100px;
+}
 
-  .profile-circle {
-    width: 120px;
-    height: 120px;
-  }
+.about-section h1.about-name {
+  font-size: 20px;
+  margin-top: 14px;
+}
+
+.resume-btn {
+  padding: 6px 20px;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.about-text {
+  font-size: 13px;
+  padding: 0 12px;
+  line-height: 1.5;
+  margin-top: 18px;
+}
 
   /* Projects grid - stack to 1 column */
   .projects-grid {
