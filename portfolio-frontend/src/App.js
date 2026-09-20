@@ -7,6 +7,8 @@ import screenshot7 from './assets/screenshots/report-summary3.jpeg';
 import screenshot8 from './assets/screenshots/add-prescription.jpeg';
 import project1Image from './assets/project-2-cover.jpeg';
 import project2Image from './assets/project-3-cover.jpeg';
+
+import profilePhoto from './assets/profile-photo.jpeg';
 import './App.css';
 import { FaLinkedinIn, FaGithub, FaCode, FaEnvelope } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
@@ -444,7 +446,9 @@ function App() {
 
       <section id="about" className="fade-in about-section">
         <h2 style={exactHeadingStyle}>About Me!</h2>
-        <div className="profile-circle"></div>
+        <div className="profile-circle">
+  <img src={profilePhoto} alt="Disha G" className="profile-img" />
+</div>
         <h1 className="about-name">Disha G</h1>
 
         <a 
